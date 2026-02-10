@@ -1,0 +1,7 @@
+{
+  "name": "MCF-PME - Mutuelle de Crédit et de Financement",
+  "description": "Portail web officiel de la MCF-PME, institution financière dédiée à l'accompagnement des PME ivoiriennes à Abidjan. Présentation des produits de crédit, d'épargne et services mutualistes.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

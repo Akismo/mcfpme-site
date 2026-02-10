@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>MCF-PME | Accompagner les PME, c’est notre métier</title>
+
+  <meta name="description" content="La MCF-PME accompagne les petites et moyennes entreprises ivoiriennes avec des solutions de crédit, d’épargne et de financement adaptées." />
+  <meta name="theme-color" content="#267C3C" />
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/50p0vyW7/logo-MCF-PME.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#EC7E2F",
+            greenDark: "#267C3C",
+            greenMedium: "#1a5629",
+            greenSoft: "#BEDBC8",
+            premiumBg: "#ECE7DF",
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+          animation: {
+            'progress-slide': 'progress 6s linear forwards',
+          },
+          keyframes: {
+            progress: {
+              '0%': { transform: 'scaleX(0)' },
+              '100%': { transform: 'scaleX(1)' },
+            }
+          }
+        },
+      },
+    }
+  </script>
+
+  <style type="text/css">
+    :root {
+      --mcf-orange: #EC7E2F;
+      --mcf-green-dark: #267C3C;
+      --mcf-green-light: #71C49C;
+      --mcf-green-pastel: #BEDBC8;
+      --mcf-bg-pure: #ECE7DF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Fond "Atmosphere" - Multi-layered Premium Mesh avec la nouvelle couleur #ECE7DF */
+    .mcf-premium-bg {
+      background-color: var(--mcf-bg-pure);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(38, 124, 60, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 126, 47, 0.04) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(38, 124, 60, 0.04) 0px, transparent 50%);
+    }
+
+    /* Grille de précision "Fintech Grid" */
+    .mcf-fintech-grid {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Glassmorphism Institutionnel */
+    .mcf-glass-premium {
+      background: rgba(236, 231, 223, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(20px, 10px) rotate(2deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .animate-float {
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fadeIn { animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .transition-premium {
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@7.1.3?external=react,react-dom",
+    "react/": "https://esm.sh/react@19.0.0/",
+    "react-dom/": "https://esm.sh/react-dom@19.0.0/"
+  }
+}
+</script>
+</head>
+<body class="mcf-premium-bg font-sans text-gray-800 antialiased selection:bg-[#267C3C] selection:text-white">
+  <div id="root"></div>
+  <script type="module" src="index.tsx"></script>
+</body>
+</html>

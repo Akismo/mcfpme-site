@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EC7E2F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d96a1b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Graphic Mark (Arrowhead & Swoosh) -->
+  <g transform="translate(0, -10)">
+    <path d="M42,110 L175,15 L150,135 Z" fill="url(#logoGrad)" />
+    <path d="M30,105 C 80,75 130,45 190,10" fill="none" stroke="#267C3C" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+  <!-- Wordmark -->
+  <text x="100" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="28" fill="#267C3C" letter-spacing="1">MCF-PME</text>
+</svg>

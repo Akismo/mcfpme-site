@@ -19,16 +19,16 @@ export const Accounts: React.FC = () => {
             
             {/* Header Content */}
             <div className="absolute inset-0 p-8 flex flex-col justify-end">
-              <span className="text-[#BEDBC8] text-[9px] font-black uppercase tracking-[0.2em] mb-1">
+              <span className="text-[#D8E9DF] text-xs font-black uppercase tracking-[0.2em] mb-1">
                 {a.subtitle}
               </span>
-              <h3 className="text-2xl font-black text-white mb-6 group-hover:text-[#EC7E2F] transition-colors">
+              <h3 className="text-2xl font-black text-white mb-6 group-hover:text-[#B45309] transition-colors">
                 {a.profile}
               </h3>
               
               {/* Pricing Badge (Glassmorphism) */}
               <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/20 shadow-xl">
-                <p className="text-[#BEDBC8] text-[9px] font-black uppercase tracking-widest leading-none mb-2">
+                <p className="text-[#D8E9DF] text-xs font-black uppercase tracking-widest leading-none mb-2">
                   {a.label || 'Dépôt initial requis'}
                 </p>
                 <p className="text-2xl font-black text-white leading-none">
@@ -39,7 +39,7 @@ export const Accounts: React.FC = () => {
           </div>
 
           <div className="p-10 flex flex-col flex-grow">
-            <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
+            <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
               <div className="w-8 h-px bg-gray-200"></div>
               Avantages Inclus
             </h4>

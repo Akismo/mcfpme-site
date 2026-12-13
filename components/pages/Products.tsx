@@ -38,19 +38,19 @@ export const Products: React.FC = () => {
             <div className="inline-flex p-1.5 bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20">
               <button
                 onClick={() => handleTabChange('credits')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'credits' ? 'bg-[#EC7E2F] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
+                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'credits' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
               >
                 Packs de Crédits
               </button>
               <button
                 onClick={() => handleTabChange('epargne')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'epargne' ? 'bg-[#EC7E2F] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
+                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'epargne' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
               >
                 Épargne & DAT
               </button>
               <button
                 onClick={() => handleTabChange('comptes')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'comptes' ? 'bg-[#EC7E2F] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
+                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'comptes' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
               >
                 Comptes Mutualistes
               </button>

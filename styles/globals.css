@@ -1,1 +1,93 @@
-/* Styles déplacés dans index.html pour compatibilité ESM native */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mcf-orange: #b45309;
+  --mcf-green-dark: #267c3c;
+  --mcf-green-light: #71c49c;
+  --mcf-green-pastel: #d8e9df;
+  --mcf-bg-pure: #ece7df;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--mcf-bg-pure);
+}
+
+/* Fond « Atmosphère » */
+.mcf-premium-bg {
+  background-color: var(--mcf-bg-pure);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(38, 124, 60, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(180, 83, 9, 0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(38, 124, 60, 0.04) 0px, transparent 50%);
+}
+
+/* Grille de précision */
+.mcf-fintech-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Verre institutionnel */
+.mcf-glass-premium {
+  background: rgba(236, 231, 223, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, 10px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes progressSlide {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.animate-progress-slide {
+  animation: progressSlide 6s linear forwards;
+  transform-origin: left;
+}
+
+.transition-premium {
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Accessibilité : respect de la préférence système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

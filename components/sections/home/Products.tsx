@@ -11,7 +11,7 @@ export const Products: React.FC = () => {
       <Container>
         <div className="flex flex-col lg:flex-row items-center gap-20">
           <div className="lg:w-1/2">
-            <h2 className="text-4xl md:text-5xl font-black text-[#267C3C] mb-8">Des produits conçus pour la <span className="text-[#EC7E2F]">croissance</span>.</h2>
+            <h2 className="text-4xl md:text-5xl font-black text-[#267C3C] mb-8">Des produits conçus pour la <span className="text-[#B45309]">croissance</span>.</h2>
             <p className="text-gray-600 text-lg mb-10 leading-relaxed">
               Nous offrons une gamme complète de produits financiers mutualistes, du financement de marché au crédit d'équipement, pour répondre aux besoins spécifiques de chaque étape de votre développement.
             </p>
@@ -29,19 +29,19 @@ export const Products: React.FC = () => {
           </div>
           <div className="lg:w-1/2">
              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-[2.5rem] mt-12 border border-white/30 shadow-sm">
+                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-2xl mt-12 border border-white/30 shadow-sm">
                    <h4 className="text-4xl font-black text-[#267C3C] mb-2">01.</h4>
                    <p className="font-black text-gray-900">Crédits de Marchés</p>
                 </div>
-                <div className="bg-[#EC7E2F]/10 backdrop-blur-sm p-8 rounded-[2.5rem] border border-[#EC7E2F]/20">
-                   <h4 className="text-4xl font-black text-[#EC7E2F] mb-2">02.</h4>
+                <div className="bg-[#B45309]/10 backdrop-blur-sm p-8 rounded-2xl border border-[#B45309]/20">
+                   <h4 className="text-4xl font-black text-[#B45309] mb-2">02.</h4>
                    <p className="font-black text-gray-900">Trésorerie Agiles</p>
                 </div>
-                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-[2.5rem] border border-white/30">
+                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-2xl border border-white/30">
                    <h4 className="text-4xl font-black text-gray-400 mb-2">03.</h4>
                    <p className="font-black text-gray-900">Épargne Projet</p>
                 </div>
-                <div className="bg-[#267C3C]/10 backdrop-blur-sm p-8 rounded-[2.5rem] -mt-12 border border-[#267C3C]/20">
+                <div className="bg-[#267C3C]/10 backdrop-blur-sm p-8 rounded-2xl -mt-12 border border-[#267C3C]/20">
                    <h4 className="text-4xl font-black text-[#267C3C] mb-2">04.</h4>
                    <p className="font-black text-gray-900">DAT Privilège</p>
                 </div>

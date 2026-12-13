@@ -53,8 +53,8 @@ export const Values: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {VALUES.map((v, i) => (
-            <div key={i} className="bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group border border-gray-100">
-              <div className="w-16 h-16 bg-[#F4F4F4] text-[#267C3C] rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#EC7E2F] group-hover:text-white transition-all duration-300">
+            <div key={i} className="bg-white p-10 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 group border border-gray-100">
+              <div className="w-16 h-16 bg-[#F4F4F4] text-[#267C3C] rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#B45309] group-hover:text-white transition-all duration-300">
                 {v.icon}
               </div>
               <h3 className="text-2xl font-black text-gray-900 mb-4">{v.title}</h3>

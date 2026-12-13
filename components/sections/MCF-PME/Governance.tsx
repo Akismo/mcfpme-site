@@ -9,7 +9,7 @@ export const Governance: React.FC = () => {
       <Container className="relative z-10">
         <div className="flex flex-col lg:flex-row gap-20 items-center mb-32">
           <div className="lg:w-1/2">
-            <h2 className="text-4xl font-black text-[#267C3C] mb-10 leading-tight">Une Gouvernance <br/><span className="text-[#EC7E2F]">Exemplaire</span></h2>
+            <h2 className="text-4xl font-black text-[#267C3C] mb-10 leading-tight">Une Gouvernance <br/><span className="text-[#B45309]">Exemplaire</span></h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
               Pour assurer la sécurité des fonds et la pertinence de nos décisions, la MCF-PME s'appuie sur une structure de gouvernance rigoureuse et transparente.
             </p>
@@ -33,15 +33,15 @@ export const Governance: React.FC = () => {
             <div className="grid grid-cols-1 gap-6">
               <div className="bg-[#267C3C] p-8 rounded-3xl text-white shadow-xl transform hover:-translate-y-2 transition-all">
                 <h4 className="text-xl font-black mb-2">Président du Conseil d’Administration (PCA)</h4>
-                <p className="text-[#BEDBC8] text-sm font-bold uppercase tracking-widest">Vision & Stratégie Institutionnelle</p>
+                <p className="text-[#D8E9DF] text-sm font-bold uppercase tracking-widest">Vision & Stratégie Institutionnelle</p>
               </div>
               <div className="bg-white p-8 rounded-3xl text-gray-900 shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-all">
                 <h4 className="text-xl font-black mb-2 text-[#267C3C]">Comité des Affaires Financières (CAF)</h4>
-                <p className="text-[#EC7E2F] text-sm font-bold uppercase tracking-widest">Surveillance & Rigueur Budgétaire</p>
+                <p className="text-[#B45309] text-sm font-bold uppercase tracking-widest">Surveillance & Rigueur Budgétaire</p>
               </div>
               <div className="bg-white p-8 rounded-3xl text-gray-900 shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-all">
                 <h4 className="text-xl font-black mb-2 text-[#267C3C]">Comité de Crédit</h4>
-                <p className="text-[#EC7E2F] text-sm font-bold uppercase tracking-widest">Validation & Gestion du Risque</p>
+                <p className="text-[#B45309] text-sm font-bold uppercase tracking-widest">Validation & Gestion du Risque</p>
               </div>
             </div>
           </div>

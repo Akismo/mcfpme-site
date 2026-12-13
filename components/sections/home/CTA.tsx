@@ -9,19 +9,19 @@ export const CTA: React.FC = () => {
   return (
     <section className="py-32 relative overflow-hidden">
       <Container className="text-center relative z-10">
-        <div className="relative bg-gradient-to-br from-[#267C3C] to-[#1a5629] p-16 md:p-24 rounded-[4rem] shadow-3xl overflow-hidden group">
+        <div className="relative bg-gradient-to-br from-[#267C3C] to-[#1a5629] p-16 md:p-24 rounded-3xl shadow-3xl overflow-hidden group">
           
           {/* Animated Background elements */}
           <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-white/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/4"></div>
-          <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-[#EC7E2F]/10 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/4"></div>
+          <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-[#B45309]/10 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/4"></div>
           
           <div className="relative z-10">
-            <span className="inline-block px-6 py-2 bg-white/10 backdrop-blur-md rounded-full text-[#BEDBC8] font-black text-[10px] uppercase tracking-[0.3em] mb-10 border border-white/10">
+            <span className="inline-block px-6 py-2 bg-white/10 backdrop-blur-md rounded-full text-[#D8E9DF] font-black text-xs uppercase tracking-[0.3em] mb-10 border border-white/10">
               Prêt à décoller ?
             </span>
             <h2 className="text-4xl md:text-7xl font-black text-white mb-12 leading-[1.1] tracking-tighter">
               Votre ambition mérite <br/>
-              <span className="text-[#EC7E2F]">le meilleur partenaire.</span>
+              <span className="text-[#B45309]">le meilleur partenaire.</span>
             </h2>
             
             <div className="flex flex-col sm:flex-row justify-center gap-8">
@@ -29,7 +29,7 @@ export const CTA: React.FC = () => {
                 variant="white" 
                 size="lg" 
                 onClick={() => navigate('/contact')}
-                className="!bg-white !text-[#267C3C] hover:!bg-[#BEDBC8] hover:scale-105 active:scale-95"
+                className="!bg-white !text-[#267C3C] hover:!bg-[#D8E9DF] hover:scale-105 active:scale-95"
               >
                 Parler à un expert
               </Button>
@@ -37,7 +37,7 @@ export const CTA: React.FC = () => {
                 variant="primary" 
                 size="lg" 
                 onClick={() => navigate('/contact')}
-                className="!bg-[#EC7E2F] !text-white hover:scale-105 active:scale-95 shadow-xl shadow-orange-900/30"
+                className="!bg-[#B45309] !text-white hover:scale-105 active:scale-95 shadow-xl shadow-orange-900/30"
               >
                 Devenir membre
               </Button>

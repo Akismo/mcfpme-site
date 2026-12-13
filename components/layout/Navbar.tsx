@@ -43,7 +43,7 @@ export const Navbar: React.FC = () => {
   return (
     <nav
       className={`w-full z-50 ${
-        isSticky ? 'fixed top-0 left-0 right-0 bg-white shadow-sm border-b border-gray-200' : 'relative bg-[#267C3C]'
+        isSticky ? 'fixed top-0 left-0 right-0 bg-white border-b border-line' : 'relative bg-[#267C3C]'
       }`}
     >
       <div className="w-full mx-auto px-4 lg:px-8">

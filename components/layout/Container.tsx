@@ -11,7 +11,7 @@ export const Container: React.FC<ContainerProps> = ({ children, className, isFlu
   return (
     <div className={cn(
       "mx-auto px-4 sm:px-6 lg:px-8",
-      !isFluid && "max-w-7xl",
+      !isFluid && "max-w-6xl",
       className
     )}>
       {children}

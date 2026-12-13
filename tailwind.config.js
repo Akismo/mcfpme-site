@@ -10,9 +10,12 @@ export default {
         accent: '#B45309',
         'accent-hover': '#92400E',
         surface: '#ECE7DF',
+        ink: '#14251a',
+        line: '#E5E1DA',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'Times New Roman', 'serif'],
       },
     },
   },

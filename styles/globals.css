@@ -2,17 +2,85 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+/*
+ * Jetons de la direction artistique (voir docs/DESIGN.md).
+ * Deux accents, une seule bordure, aucune ombre, aucun dégradé.
+ */
+:root {
+  --mcf-green: #267c3c;
+  --mcf-green-dark: #1a5629;
+  --mcf-accent: #b45309;
+  --mcf-ink: #14251a;
+  --mcf-cream: #ece7df;
+  --mcf-line: #e5e1da;
+  --mcf-text: #4b5563;
 }
 
-body {
-  background-color: #ffffff;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+  }
+
+  /* Titres éditoriaux : Instrument Serif, graisse 400 (pas de faux gras). */
+  h1,
+  h2 {
+    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  input[type='range'] {
+    accent-color: var(--mcf-green);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mcf-green);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Carte sobre : fond blanc, bordure 1 px, rayon 6 px, aucune ombre. */
+  .mcf-card {
+    background-color: #ffffff;
+    border: 1px solid var(--mcf-line);
+    border-radius: 6px;
+  }
+
+  .mcf-card-hover {
+    transition: border-color 150ms ease;
+  }
+
+  .mcf-card-hover:hover {
+    border-color: var(--mcf-green);
+  }
+}
+
+/* Révélation au scroll : fondu + 12 px, désactivée si mouvement réduit. */
+.mcf-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+
+.mcf-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .mcf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   *,

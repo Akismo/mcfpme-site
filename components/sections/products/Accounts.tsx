@@ -5,31 +5,39 @@ import { formatCFA } from '../../../utils/formatCurrency.ts';
 
 export const Accounts: React.FC = () => {
   return (
-    <div className="divide-y divide-gray-200 border-t border-gray-200">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {ACCOUNT_TYPES.map((a) => (
-        <div key={a.profile} className="py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-xl font-bold text-[#267C3C] mb-1">{a.profile}</h3>
-            <p className="text-gray-600 text-sm">{a.subtitle}</p>
-            <p className="text-gray-900 font-bold mt-4">{formatCFA(a.min)}</p>
-            <p className="text-gray-600 text-xs mt-1">{a.label}</p>
+        <article key={a.profile} className="mcf-card mcf-card-hover flex flex-col p-7 sm:p-8">
+          <h3 className="font-display text-2xl text-brand leading-snug mb-1 md:min-h-[4.5rem]">
+            {a.profile}
+          </h3>
+          <p className="text-sm text-[#4B5563]">{a.subtitle}</p>
+
+          <div className="mt-7 pb-7 border-b border-line">
+            <p className="font-display text-3xl text-ink leading-none">{formatCFA(a.min)}</p>
+            <p className="text-xs text-[#4B5563] mt-2">{a.label}</p>
           </div>
 
-          <div className="lg:col-span-2">
-            <ul className="space-y-2 mb-6">
-              {a.benefits.map((b) => (
-                <li key={b} className="text-gray-700 text-sm leading-relaxed">{b}</li>
-              ))}
-            </ul>
+          <ul className="mt-6 space-y-3">
+            {a.benefits.map((b) => (
+              <li key={b} className="flex gap-2.5 text-sm text-[#4B5563] leading-relaxed">
+                <span
+                  aria-hidden="true"
+                  className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#B45309]"
+                />
+                {b}
+              </li>
+            ))}
+          </ul>
 
-            <Link
-              to="/contact"
-              className="inline-block px-6 py-3 bg-[#267C3C] text-white font-bold hover:bg-[#1a5629] transition-colors"
-            >
-              Devenir membre
-            </Link>
-          </div>
-        </div>
+          <Link
+            to="/contact"
+            className="mt-auto pt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand"
+          >
+            Devenir membre
+            <span aria-hidden="true">→</span>
+          </Link>
+        </article>
       ))}
     </div>
   );

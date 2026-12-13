@@ -7,7 +7,7 @@ const lien = 'text-gray-300 hover:text-white transition-colors';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#14251a] text-white pt-16 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
           <div>
             <Link to="/" className="inline-flex items-center mb-5" aria-label="MCF-PME, retour à l'accueil">
@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold mb-5 text-white">Navigation</h2>
+            <h2 className="font-sans text-sm font-bold mb-5 text-white">Navigation</h2>
             <ul className="space-y-3 text-sm">
               <li><Link to="/" className={lien}>Accueil</Link></li>
               <li><Link to="/presentation" className={lien}>Notre institution</Link></li>
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold mb-5 text-white">Contact</h2>
+            <h2 className="font-sans text-sm font-bold mb-5 text-white">Contact</h2>
             <ul className="space-y-3 text-sm">
               <li>
                 <a href={`tel:${SITE_CONFIG.phone}`} className={lien}>{SITE_CONFIG.phoneDisplay}</a>
@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold mb-5 text-white">Documents</h2>
+            <h2 className="font-sans text-sm font-bold mb-5 text-white">Documents</h2>
             <p className="text-gray-300 text-sm mb-5 leading-relaxed">
               Formulaires d'adhésion, de demande de crédit et pièces à fournir.
             </p>

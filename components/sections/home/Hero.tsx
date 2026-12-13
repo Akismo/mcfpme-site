@@ -15,7 +15,7 @@ const BACKGROUNDS = [
   { src: '/assets/media/about-equipe.jpg', position: 'center 40%' },
 ];
 
-const INTERVAL_MS = 6000;
+const INTERVAL_MS = 7000;
 
 export const Hero: React.FC = () => {
   const navigate = useNavigate();

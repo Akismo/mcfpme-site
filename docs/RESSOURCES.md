@@ -31,8 +31,8 @@ Elles restent dans le dépôt, prêtes à être réutilisées avec un contenu va
 | `assets/media/archive/temoignage-1.jpg` | https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d | Ancien témoignage 1 |
 | `assets/media/archive/temoignage-2.jpg` | https://images.unsplash.com/photo-1494790108377-be9c29b29330 | Ancien témoignage 2 |
 | `assets/media/archive/temoignage-3.jpg` | https://images.unsplash.com/photo-1500648767791-00dcc994a43e | Ancien témoignage 3 |
-| `assets/media/archive/hero-slide-1.jpg` | https://images.unsplash.com/photo-1542744173-8e7e53415bb0 | Ancien slide hero 1 |
-| `assets/media/archive/hero-slide-2.jpg` | https://images.unsplash.com/photo-1523348837708-15d4a09cfac2 | Ancien slide hero 2 |
+| `public/assets/media/hero-1.jpg` | https://images.unsplash.com/photo-1542744173-8e7e53415bb0 | Diaporama du hero — image 1 |
+| `public/assets/media/hero-2.jpg` | https://images.unsplash.com/photo-1523348837708-15d4a09cfac2 | Diaporama du hero — image 2 |
 | `assets/media/archive/news-1.jpg` | https://images.unsplash.com/photo-1557804506-669a67965ba0 | Ancienne actualité 1 |
 | `assets/media/archive/news-2.jpg` | https://images.unsplash.com/photo-1542744094-24638eff58bb | Ancienne actualité 2 |
 | `assets/media/archive/gallery-1.jpg` | https://images.unsplash.com/photo-1497366216548-37526070297c | Ancienne médiathèque 1 |

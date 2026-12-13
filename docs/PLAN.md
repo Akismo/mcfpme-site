@@ -206,3 +206,4 @@ Prérequis : création du dépôt `mcf-api`.
 | 2026-12-13 | 0.5 | En-tête réel, hero `min-h`, carrousel retiré | capture 390×844 |
 | 2026-12-13 | 0.6 | Skip link, reduced-motion, ARIA navbar/floating/formulaire | navigation clavier |
 | 2026-12-13 | 0.7 | 22 fichiers morts supprimés | build + typecheck |
+| 2026-12-13 | 0.5 | Diaporama du hero rétabli (images locales, pause, reduced-motion) | 3 images chargées, fondu vérifié |

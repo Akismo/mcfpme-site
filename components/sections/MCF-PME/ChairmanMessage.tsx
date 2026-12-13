@@ -9,18 +9,18 @@ export const ChairmanMessage: React.FC = () => {
           
           {/* Portrait du PCA */}
           <div className="w-full lg:w-2/5 relative">
-            <div className="absolute -top-6 -left-6 w-32 h-32 bg-[#B45309]/10 rounded-full blur-3xl"></div>
+            <div className="absolute -top-6 -left-6 w-32 h-32 bg-[#B45309]/10 rounded-md"></div>
             <div className="relative group">
-              <div className="absolute inset-0 bg-[#267C3C] rounded-3xl rotate-3 group-hover:rotate-6 transition-transform duration-500 opacity-10"></div>
-              <div className="relative z-10 overflow-hidden rounded-2xl border-8 border-white shadow-2xl">
+              <div className="absolute inset-0 bg-[#267C3C] rounded-lg rotate-3 group-hover:rotate-6 transition-transform duration-500 opacity-10"></div>
+              <div className="relative z-10 overflow-hidden rounded-lg border-8 border-white">
                 <img 
                   src="/assets/media/president.jpg" 
                   alt="Président du Conseil d'Administration" 
                   className="w-full h-[500px] object-cover"
                 />
               </div>
-              <div className="absolute -bottom-8 -right-8 p-6 bg-white rounded-3xl shadow-xl border border-gray-100 z-20 hidden md:block animate-bounce-slow">
-                <div className="text-[#267C3C] font-black text-xs uppercase tracking-widest mb-1">Vision 2025</div>
+              <div className="absolute -bottom-8 -right-8 p-6 bg-white rounded-lg border border-gray-100 z-20 hidden md:block animate-bounce-slow">
+                <div className="text-[#267C3C] font-bold text-xs mb-1">Vision 2025</div>
                 <div className="text-gray-400 text-xs font-bold">Cap sur l'Excellence</div>
               </div>
             </div>
@@ -28,19 +28,19 @@ export const ChairmanMessage: React.FC = () => {
 
           {/* Message du PCA */}
           <div className="w-full lg:w-3/5">
-            <span className="inline-block px-4 py-1.5 bg-[#B45309] text-white text-xs font-black rounded-full uppercase tracking-[0.2em] mb-8 shadow-lg shadow-orange-900/20">
+            <span className="inline-block px-4 py-1.5 bg-[#B45309] text-white text-xs font-bold rounded-md mb-8 shadow-orange-900/20">
               Le Mot du Président
             </span>
             
-            <h2 className="text-4xl md:text-5xl font-black text-[#267C3C] mb-8 leading-tight tracking-tighter">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#267C3C] mb-8 leading-tight tracking-tighter">
               Bâtir un écosystème financier <span className="text-gray-400">résilient pour nos entrepreneurs.</span>
             </h2>
 
             <div className="relative mb-10">
-              <svg className="absolute -top-6 -left-8 w-16 h-16 text-[#D8E9DF] opacity-40" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="absolute -top-6 -left-8 w-16 h-16 text-gray-200 opacity-40" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
               </svg>
-              <p className="text-xl md:text-2xl font-medium text-gray-700 leading-relaxed italic relative z-10">
+              <p className="text-xl md:text-2xl font-medium text-gray-700 leading-relaxed relative z-10">
                 "Notre engagement envers les PME ivoiriennes ne se limite pas au simple financement. Nous construisons une relation de confiance mutuelle pour transformer chaque défi en une opportunité de croissance durable."
               </p>
             </div>
@@ -57,8 +57,8 @@ export const ChairmanMessage: React.FC = () => {
             <div className="flex items-center gap-6">
               <div className="w-16 h-px bg-gray-200"></div>
               <div>
-                <h4 className="font-black text-gray-900 text-xl">M. Jean-Paul KOFFI</h4>
-                <p className="text-[#B45309] font-black text-xs uppercase tracking-widest">Président du Conseil d'Administration</p>
+                <h4 className="font-bold text-gray-900 text-xl">M. Jean-Paul KOFFI</h4>
+                <p className="text-[#B45309] font-bold text-xs">Président du Conseil d'Administration</p>
               </div>
             </div>
           </div>

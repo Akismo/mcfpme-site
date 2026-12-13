@@ -8,6 +8,12 @@ import { Accounts } from '../sections/products/Accounts.tsx';
 
 type TabType = 'credits' | 'epargne' | 'comptes';
 
+const ONGLETS: Array<{ id: TabType; label: string }> = [
+  { id: 'credits', label: 'Crédits' },
+  { id: 'epargne', label: 'Épargne et DAT' },
+  { id: 'comptes', label: 'Comptes mutualistes' },
+];
+
 export const Products: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState<TabType>('credits');
@@ -25,39 +31,33 @@ export const Products: React.FC = () => {
   };
 
   return (
-    <div className="bg-transparent">
-      <PageHeader 
-        title="Solutions Financières" 
-        subtitle="Des produits flexibles et adaptés au cycle de vie de chaque acteur économique de Côte d'Ivoire."
-        badge="Notre Catalogue"
+    <div className="bg-white">
+      <PageHeader
+        title="Solutions financières"
+        subtitle="Des produits adaptés au cycle de vie de chaque acteur économique de Côte d'Ivoire."
       />
 
-      <section className="pb-24">
+      <section className="py-12">
         <Container>
-          <div className="flex justify-center mb-16 -mt-10 relative z-10">
-            <div className="inline-flex p-1.5 bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20">
+          <div className="flex flex-wrap gap-2 border-b border-gray-200 mb-10">
+            {ONGLETS.map((onglet) => (
               <button
-                onClick={() => handleTabChange('credits')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'credits' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
+                key={onglet.id}
+                type="button"
+                onClick={() => handleTabChange(onglet.id)}
+                aria-pressed={activeTab === onglet.id}
+                className={`px-5 py-3 text-sm font-bold transition-colors border-b-2 -mb-px ${
+                  activeTab === onglet.id
+                    ? 'border-[#B45309] text-[#B45309]'
+                    : 'border-transparent text-gray-600 hover:text-[#267C3C]'
+                }`}
               >
-                Packs de Crédits
+                {onglet.label}
               </button>
-              <button
-                onClick={() => handleTabChange('epargne')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'epargne' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
-              >
-                Épargne & DAT
-              </button>
-              <button
-                onClick={() => handleTabChange('comptes')}
-                className={`px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${activeTab === 'comptes' ? 'bg-[#B45309] text-white shadow-lg' : 'text-gray-500 hover:text-[#267C3C] hover:bg-gray-50'}`}
-              >
-                Comptes Mutualistes
-              </button>
-            </div>
+            ))}
           </div>
 
-          <div className="min-h-[400px]">
+          <div className="min-h-[300px]">
             {activeTab === 'credits' && <CreditList />}
             {activeTab === 'epargne' && <Savings />}
             {activeTab === 'comptes' && <Accounts />}

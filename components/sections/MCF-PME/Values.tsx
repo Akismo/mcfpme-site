@@ -47,17 +47,17 @@ export const Values: React.FC = () => {
     <section className="py-32 bg-gray-50">
       <Container>
         <div className="text-center mb-24">
-          <h2 className="text-4xl font-black text-[#267C3C] mb-6 uppercase tracking-tighter">Nos Valeurs</h2>
+          <h2 className="text-4xl font-bold text-[#267C3C] mb-6 tracking-tighter">Nos Valeurs</h2>
           <p className="text-gray-500 max-w-2xl mx-auto font-medium">L'ADN de notre institution repose sur quatre piliers fondamentaux qui guident chacune de nos actions.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {VALUES.map((v, i) => (
-            <div key={i} className="bg-white p-10 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 group border border-gray-100">
-              <div className="w-16 h-16 bg-[#F4F4F4] text-[#267C3C] rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#B45309] group-hover:text-white transition-all duration-300">
+            <div key={i} className="bg-white p-10 rounded-lg shadow-sm hover: transition-all duration-500 group border border-gray-100">
+              <div className="w-16 h-16 bg-[#F4F4F4] text-[#267C3C] rounded-lg flex items-center justify-center mb-8 group-hover:bg-[#B45309] group-hover:text-white transition-all duration-300">
                 {v.icon}
               </div>
-              <h3 className="text-2xl font-black text-gray-900 mb-4">{v.title}</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">{v.title}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">{v.description}</p>
             </div>
           ))}

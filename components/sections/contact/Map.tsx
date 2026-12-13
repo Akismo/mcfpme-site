@@ -1,26 +1,36 @@
 import React from 'react';
+import { Container } from '../../layout/Container.tsx';
+import { SITE_CONFIG } from '../../../constants/site.ts';
 
 export const Map: React.FC = () => {
   return (
-    <section className="bg-gray-50 border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h2 className="font-bold text-gray-900 mb-2">Nous trouver</h2>
-            <p className="text-gray-700">
-              Cocody II Plateaux, derrière la polyclinique des II Plateaux, ENA, Abidjan
-            </p>
-          </div>
-          <a
-            href="https://maps.app.goo.gl/vBrrmJFTes2U3QGV6"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-6 py-3 bg-[#267C3C] text-white font-bold text-sm hover:bg-[#1a5629] transition-colors"
+    <section aria-labelledby="trouver-titre" className="border-y border-line bg-surface py-16 lg:py-20">
+      <Container>
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-14">
+          <h2
+            id="trouver-titre"
+            className="font-display text-4xl leading-[1.1] text-brand-dark md:text-5xl"
           >
-            Ouvrir l'itinéraire
-          </a>
+            Nous trouver
+          </h2>
+          <div>
+            <address className="not-italic text-lg leading-relaxed text-body">
+              {SITE_CONFIG.address}.
+              <br />
+              Repère : {SITE_CONFIG.plusCode}.
+            </address>
+            <a
+              href={SITE_CONFIG.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mcf-target mt-6 inline-flex items-center text-sm font-semibold text-brand-dark underline underline-offset-4 hover:text-brand"
+            >
+              Ouvrir l’itinéraire
+              <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

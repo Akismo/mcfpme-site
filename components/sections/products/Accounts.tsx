@@ -5,40 +5,61 @@ import { formatCFA } from '../../../utils/formatCurrency.ts';
 
 export const Accounts: React.FC = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
       {ACCOUNT_TYPES.map((a) => (
-        <article key={a.profile} className="mcf-card mcf-card-hover flex flex-col p-7 sm:p-8">
-          <h3 className="font-display text-2xl text-brand leading-snug mb-1 md:min-h-[4.5rem]">
-            {a.profile}
-          </h3>
-          <p className="text-sm text-[#4B5563]">{a.subtitle}</p>
+        <li key={a.profile}>
+          <article className="mcf-card mcf-card-hover flex h-full flex-col p-7 sm:p-8">
+            <h3 className="mb-1 font-display text-2xl leading-snug text-ink sm:text-3xl">
+              {a.profile}
+            </h3>
+            <p className="mb-6 text-sm font-semibold text-body">{a.subtitle}</p>
 
-          <div className="mt-7 pb-7 border-b border-line">
-            <p className="font-display text-3xl text-ink leading-none">{formatCFA(a.min)}</p>
-            <p className="text-xs text-[#4B5563] mt-2">{a.label}</p>
-          </div>
+            <div className="border-y border-line py-5">
+              <p className="font-display text-3xl leading-none text-ink tabular-nums">
+                {formatCFA(a.min)}
+              </p>
+              <p className="mt-2 text-sm text-body">{a.label}</p>
+            </div>
 
-          <ul className="mt-6 space-y-3">
-            {a.benefits.map((b) => (
-              <li key={b} className="flex gap-2.5 text-sm text-[#4B5563] leading-relaxed">
-                <span
-                  aria-hidden="true"
-                  className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#B45309]"
-                />
-                {b}
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-6 space-y-2.5">
+              {a.benefits.map((b) => (
+                <li key={b} className="text-sm leading-relaxed text-body tabular-nums">
+                  {b}
+                </li>
+              ))}
+            </ul>
 
-          <Link
-            to="/contact"
-            className="mt-auto pt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand"
-          >
-            Devenir membre
-            <span aria-hidden="true">→</span>
-          </Link>
-        </article>
+            {a.listedTotal !== undefined && (
+              <p role="note" className="mt-5 rounded-md border border-line bg-surface p-4 text-sm leading-relaxed text-body">
+                À confirmer avec l’agence : les composantes indiquées totalisent{' '}
+                <span className="tabular-nums">{formatCFA(a.listedTotal)}</span>, alors que le total
+                annoncé est de <span className="tabular-nums">{formatCFA(a.min)}</span>.
+                {a.discrepancyNote ? ` ${a.discrepancyNote}` : ''}
+              </p>
+            )}
+
+            <div className="mt-auto flex flex-col items-start pt-6">
+              <Link
+                to="/contact"
+                className="mcf-target inline-flex items-center text-sm font-semibold text-brand-dark underline underline-offset-4 hover:text-brand"
+              >
+                Contacter l’agence
+                <span className="sr-only">
+                  {' '}
+                  au sujet du{' '}
+                  {a.profile.startsWith('Compte') ? a.profile.toLowerCase() : `compte ${a.profile}`}
+                </span>
+              </Link>
+              <Link
+                to="/telechargements"
+                className="mcf-target inline-flex items-center text-sm text-body underline underline-offset-4 hover:text-brand-dark"
+              >
+                Voir les pièces à fournir
+              </Link>
+            </div>
+          </article>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

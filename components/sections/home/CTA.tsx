@@ -1,42 +1,42 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Container } from '../../layout/Container.tsx';
-import { Reveal } from '../../ui/Reveal.tsx';
+import { ButtonLink } from '../../ui/ButtonLink.tsx';
+import { SITE_CONFIG } from '../../../constants/site.ts';
 
 export const CTA: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
-    <section className="py-24 lg:py-28 bg-[#267C3C]">
+    <section aria-labelledby="cta-titre" className="mcf-dark-surface bg-brand py-20 lg:py-24">
       <Container>
-        <Reveal>
-          <div className="max-w-3xl">
-            <h2 className="font-display text-4xl md:text-5xl text-white leading-[1.1] mb-6">
-              Votre ambition mérite le meilleur partenaire.
-            </h2>
-            <p className="text-gray-100 text-lg leading-relaxed mb-10">
-              Parlons de votre projet : nous étudions chaque dossier avec le même niveau d'exigence,
-              que vous soyez une PME, une coopérative ou un travailleur indépendant.
-            </p>
+        <div className="max-w-3xl">
+          <h2
+            id="cta-titre"
+            className="mb-6 font-display text-4xl leading-[1.1] text-white md:text-5xl"
+          >
+            Parlez-nous de votre projet
+          </h2>
+          <p className="mb-3 text-lg leading-relaxed text-white">
+            Appelez ou passez nous voir au siège, à Cocody. Pour gagner du temps, consultez avant
+            votre visite les pièces à fournir.
+          </p>
+          <p className="mb-10 flex flex-col gap-1 text-base leading-relaxed text-white sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <a
+              href={`tel:${SITE_CONFIG.phone}`}
+              className="font-semibold underline underline-offset-4 tabular-nums"
+            >
+              {SITE_CONFIG.phoneDisplay}
+            </a>
+            <span>{SITE_CONFIG.hours.week}</span>
+          </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                type="button"
-                onClick={() => navigate('/contact')}
-                className="px-8 py-4 rounded bg-white text-[#267C3C] font-semibold hover:bg-[#ECE7DF] transition-colors"
-              >
-                Parler à un expert
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/contact')}
-                className="px-8 py-4 rounded bg-[#B45309] text-white font-semibold hover:bg-[#92400E] transition-colors"
-              >
-                Devenir membre
-              </button>
-            </div>
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <ButtonLink to="/contact" variant="light" className="px-8 py-4">
+              Prendre contact
+            </ButtonLink>
+            <ButtonLink to="/telechargements" variant="outline-light" className="px-8 py-4">
+              Préparer mon dossier
+            </ButtonLink>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

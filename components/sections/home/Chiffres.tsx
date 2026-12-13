@@ -1,14 +1,14 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ACCOUNT_TYPES, CREDIT_PRODUCTS, SAVINGS_PRODUCTS } from '../../../constants/products.ts';
 import { formatCFA } from '../../../utils/formatCurrency.ts';
 import { Container } from '../../layout/Container.tsx';
-import { Reveal } from '../../ui/Reveal.tsx';
+import { ButtonLink } from '../../ui/ButtonLink.tsx';
+import { SectionHeading } from '../../ui/SectionHeading.tsx';
 
 /**
  * Chiffres strictement dérivés des données du site : catalogue de produits
  * (constants/products.ts) et conditions du guide de constitution du dossier.
- * Aucun nombre de membres, d'encours, d'agences ou d'années n'est affiché.
+ * Aucun nombre de membres, d’encours, d’agences ou d’années n’est affiché.
  */
 const [COMPTE_PARTICULIER, COMPTE_ENTREPRISE] = ACCOUNT_TYPES;
 
@@ -20,7 +20,7 @@ const CHIFFRES: Array<{ value: string; label: string; note: string }> = [
   },
   {
     value: String(SAVINGS_PRODUCTS.length),
-    label: "formules d'épargne",
+    label: "formules d’épargne",
     note: 'Dépôt à terme, épargne ordinaire et épargne expresse.',
   },
   {
@@ -30,56 +30,47 @@ const CHIFFRES: Array<{ value: string; label: string; note: string }> = [
   },
   {
     value: formatCFA(COMPTE_PARTICULIER.min),
-    label: 'dépôt initial particulier',
+    label: 'dépôt initial, compte particulier',
     note: 'Pour les artisans et auto-entrepreneurs.',
   },
   {
     value: formatCFA(COMPTE_ENTREPRISE.min),
-    label: "frais d'ouverture entreprise",
-    note: 'Capital social, dépôt d’adhésion et dépôt initial inclus.',
+    label: "frais d’ouverture, compte entreprise",
+    note: 'Total indiqué dans le guide du dossier, à confirmer avec l’agence.',
   },
 ];
 
 export const Chiffres: React.FC = () => {
   return (
-    <section className="py-24 lg:py-28 bg-surface border-y border-line">
+    <section
+      aria-labelledby="chiffres-titre"
+      className="border-y border-line bg-surface py-20 lg:py-24"
+    >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-12 lg:gap-16">
-          <Reveal>
-            <div className="lg:sticky lg:top-28">
-              <h2 className="font-display text-4xl md:text-5xl text-brand leading-[1.1] mb-5">
-                Nos conditions, en clair
-              </h2>
-              <p className="text-[#4B5563] leading-relaxed max-w-md">
-                Ces chiffres proviennent du catalogue de produits et du guide de constitution du
-                dossier. Ils sont repris tels quels dans les documents remis en agence.
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-24">
+            <SectionHeading id="chiffres-titre" title="Nos conditions, en chiffres">
+              <p className="text-base">
+                Ces chiffres sont ceux du catalogue et du guide de constitution du dossier
+                publiés sur ce site. Les conditions définitives sont confirmées par l’agence.
               </p>
-            </div>
-          </Reveal>
+            </SectionHeading>
+            <ButtonLink to="/telechargements" variant="secondary" className="mt-8">
+              Lire le guide du dossier
+            </ButtonLink>
+          </div>
 
-          <Reveal delay={80}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
-              {CHIFFRES.map((chiffre) => (
-                <div key={chiffre.label}>
-                  <span aria-hidden="true" className="block h-0.5 w-6 bg-[#B45309] mb-5" />
-                  <p className="font-display text-4xl md:text-[2.75rem] text-ink leading-none mb-2">
-                    {chiffre.value}
-                  </p>
-                  <p className="text-sm font-semibold text-ink">{chiffre.label}</p>
-                  <p className="text-sm text-[#4B5563] leading-relaxed mt-1.5">{chiffre.note}</p>
-                </div>
-              ))}
-
-              <div className="flex flex-col justify-end">
-                <Link
-                  to="/telechargements"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#1a5629] underline-offset-4 hover:underline"
-                >
-                  Guide de constitution du dossier
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+            {CHIFFRES.map((chiffre) => (
+              <li key={chiffre.label} className="border-t border-ink/20 pt-5">
+                <p className="mb-2 font-display text-4xl leading-none text-ink tabular-nums md:text-[2.75rem]">
+                  {chiffre.value}
+                </p>
+                <p className="text-sm font-semibold text-ink">{chiffre.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-body">{chiffre.note}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

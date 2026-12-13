@@ -1,15 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../../constants/navigation.ts';
+import { SITE_CONFIG } from '../../constants/site.ts';
 
+import { focusPageContent } from '../../store/hooks/useRouteFocus.ts';
+
+/**
+ * Barre de navigation collante (sticky : elle reste dans le flux, donc sans
+ * saut de mise en page au défilement). Fond vert, texte blanc (5,21:1).
+ */
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const parentRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const suppressOpenRef = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsSticky(window.scrollY > 120);
+    const handleScroll = () => setIsScrolled(window.scrollY > 120);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -17,74 +31,135 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMenuOpen(false);
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusables = dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const current = document.activeElement;
+      if (!dialog.contains(current)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && current === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && current === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const onDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setIsMenuOpen(false);
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKeyDown);
+    desktopQuery.addEventListener('change', onDesktop);
+    closeRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKeyDown);
+      desktopQuery.removeEventListener('change', onDesktop);
     };
   }, [isMenuOpen]);
 
   useEffect(() => {
     setIsMenuOpen(false);
     setOpenDropdown(null);
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const parent = parentRefs.current[openDropdown];
+      const active = document.activeElement;
+      if (parent && active !== parent && parent.closest('li')?.contains(active)) {
+        suppressOpenRef.current = true;
+        parent.focus();
+        suppressOpenRef.current = false;
+      }
+      setOpenDropdown(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [openDropdown]);
+
+  const onSubmenuKeyDown = (e: React.KeyboardEvent<HTMLLIElement>, name: string) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const parent = parentRefs.current[name];
+    const items = Array.from(
+      e.currentTarget.querySelectorAll('[data-submenu] a'),
+    ) as HTMLAnchorElement[];
+    const index = items.indexOf(document.activeElement as HTMLAnchorElement);
+    e.preventDefault();
+    if (e.key === 'ArrowDown') {
+      setOpenDropdown(name);
+      const next = index < 0 ? items[0] : items[index + 1];
+      window.setTimeout(() => next?.focus(), 0);
+    } else if (index === 0) {
+      parent?.focus();
+    } else if (index > 0) {
+      items[index - 1].focus();
+    }
+  };
 
   const isLinkActive = (path: string) => {
     const basePath = path.split('?')[0];
-    if (basePath === '/' && location.pathname === '/') return true;
-    if (basePath !== '/' && location.pathname.startsWith(basePath)) return true;
-    return false;
+    if (basePath === '/') return location.pathname === '/';
+    return location.pathname.startsWith(basePath);
   };
 
   return (
-    <nav
-      className={`w-full z-50 ${
-        isSticky ? 'fixed top-0 left-0 right-0 bg-white border-b border-line' : 'relative bg-[#267C3C]'
-      }`}
-    >
-      <div className="w-full mx-auto px-4 lg:px-8">
-        <div className="flex items-center w-full h-16 lg:h-[72px]">
-          <div className="flex items-center justify-start h-full">
-            <Link to="/" className="flex items-center" aria-label="MCF-PME, retour à l'accueil">
-              <img
-                src="/assets/brand/logo-mark.png"
-                alt=""
-                width={40}
-                height={40}
-                className={`h-9 w-9 lg:h-10 lg:w-10 object-contain ${isSticky ? '' : 'brightness-0 invert'}`}
-              />
-            </Link>
-          </div>
+    <nav ref={navRef} aria-label="Navigation principale" className="mcf-dark-surface sticky top-0 z-50 w-full bg-brand">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-14 items-center justify-between lg:h-16">
+          <Link
+            to="/"
+            tabIndex={isScrolled ? 0 : -1}
+            aria-hidden={!isScrolled}
+            className={`order-first font-display text-2xl leading-none text-white transition-opacity lg:order-last ${
+              isScrolled ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+          >
+            {SITE_CONFIG.name}
+          </Link>
 
-          <div className="flex-grow flex items-center justify-center h-full">
-            <div className="hidden lg:flex items-center gap-1">
-              {NAV_LINKS.map((link) => (
-                <div
+          <ul className="hidden h-full items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link, linkIndex) => {
+              const active = isLinkActive(link.path);
+              const hasSub = Boolean(link.subLinks);
+              const submenuId = `sous-menu-${linkIndex}`;
+              return (
+                <li
                   key={link.name}
-                  className="relative h-full flex items-center"
-                  onMouseEnter={() => link.subLinks && setOpenDropdown(link.name)}
+                  className="relative flex h-full items-center"
+                  onMouseEnter={() => hasSub && setOpenDropdown(link.name)}
                   onMouseLeave={() => setOpenDropdown(null)}
-                  onFocus={() => link.subLinks && setOpenDropdown(link.name)}
+                  onFocus={() => hasSub && !suppressOpenRef.current && setOpenDropdown(link.name)}
                   onBlur={(e) => {
                     if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenDropdown(null);
                   }}
+                  onKeyDown={hasSub ? (e) => onSubmenuKeyDown(e, link.name) : undefined}
                 >
                   <Link
                     to={link.path}
-                    aria-current={isLinkActive(link.path) ? 'page' : undefined}
-                    aria-expanded={link.subLinks ? openDropdown === link.name : undefined}
-                    className={`px-4 py-2 text-sm font-semibold transition-colors ${
-                      isSticky
-                        ? isLinkActive(link.path)
-                          ? 'text-[#B45309]'
-                          : 'text-gray-700 hover:text-[#267C3C]'
-                        : isLinkActive(link.path)
-                          ? 'text-white'
-                          : 'text-gray-200 hover:text-white'
+                    ref={(node) => {
+                      parentRefs.current[link.name] = node;
+                    }}
+                    aria-current={active ? 'page' : undefined}
+                    aria-expanded={hasSub ? openDropdown === link.name : undefined}
+                    aria-controls={hasSub ? submenuId : undefined}
+                    className={`mcf-target inline-flex items-center border-b-2 px-4 text-sm font-semibold text-white transition-colors hover:border-white/60 ${
+                      active ? 'border-white' : 'border-transparent'
                     }`}
                   >
                     {link.name}
@@ -92,79 +167,115 @@ export const Navbar: React.FC = () => {
 
                   {link.subLinks && (
                     <div
-                      className={`absolute top-full left-0 w-72 pt-2 transition-opacity ${
-                        openDropdown === link.name ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                      }`}
+                      id={submenuId}
+                      data-submenu
+                      hidden={openDropdown !== link.name}
+                      className="absolute left-0 top-full w-72 pt-1"
                     >
-                      <div className="bg-white border border-gray-200 p-2">
+                      <ul className="mcf-light-surface rounded border border-line bg-white p-2">
                         {link.subLinks.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            className="block p-3 text-sm text-gray-700 hover:bg-gray-50"
-                          >
-                            <span className="block font-semibold text-[#267C3C]">{sub.name}</span>
-                            <span className="block text-gray-600 text-xs mt-0.5">{sub.desc}</span>
-                          </Link>
+                          <li key={sub.name}>
+                            <Link
+                              to={sub.path}
+                              className="block rounded p-3 hover:bg-surface"
+                            >
+                              <span className="block text-sm font-semibold text-brand-dark">
+                                {sub.name}
+                              </span>
+                              <span className="mt-0.5 block text-xs text-body">{sub.desc}</span>
+                            </Link>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   )}
-                </div>
-              ))}
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
 
-          <div className="flex items-center justify-end">
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-expanded={isMenuOpen}
-              aria-controls="menu-mobile"
-              aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className={`lg:hidden p-2 ${isSticky ? 'text-[#267C3C]' : 'text-white'}`}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                {isMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            aria-expanded={isMenuOpen}
+            aria-controls="menu-mobile"
+            className="mcf-target -mr-2 ml-auto inline-flex items-center gap-2 px-2 text-sm font-semibold text-white lg:hidden"
+          >
+            Menu
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
       </div>
 
       <div
         id="menu-mobile"
-        className={`fixed inset-0 bg-[#267C3C] z-[100] lg:hidden ${isMenuOpen ? '' : 'hidden'}`}
-        aria-hidden={!isMenuOpen}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        onClick={(e) => {
+          const anchor = (e.target as HTMLElement).closest('a');
+          if (!anchor || anchor.getAttribute('href')?.startsWith('tel:')) return;
+          setIsMenuOpen(false);
+          // Même page : aucun changement de pathname, le focus ne doit pas rester dans le menu fermé.
+          const targetPath = (anchor.getAttribute('href') ?? '').replace(/^#/, '').split(/[?#]/)[0];
+          if (targetPath === location.pathname) focusPageContent();
+        }}
+        className={`fixed inset-0 z-[100] overflow-y-auto bg-brand lg:hidden ${isMenuOpen ? '' : 'hidden'}`}
       >
-        <div className="flex flex-col h-full p-8 pt-20">
+        <div className="mx-auto flex min-h-full max-w-6xl flex-col px-4 pb-10 pt-3 sm:px-6">
           <button
+            ref={closeRef}
             type="button"
-            onClick={() => setIsMenuOpen(false)}
-            aria-label="Fermer le menu"
-            className="absolute top-5 right-5 p-2 text-white"
+            onClick={() => {
+              setIsMenuOpen(false);
+              toggleRef.current?.focus();
+            }}
+            className="mcf-target -mr-2 ml-auto inline-flex items-center gap-2 px-2 text-sm font-semibold text-white"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            Fermer
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
 
-          <div className="flex flex-col">
+          <ul className="mt-6">
             {NAV_LINKS.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="text-xl font-bold text-white py-4 border-b border-white/15"
-              >
-                {link.name}
-              </Link>
+              <li key={link.name} className="border-b border-white/20">
+                <Link
+                  to={link.path}
+                  aria-current={isLinkActive(link.path) ? 'page' : undefined}
+                  className="mcf-target flex items-center py-3 font-display text-3xl text-white"
+                >
+                  {link.name}
+                </Link>
+                {link.subLinks && (
+                  <ul className="mb-3 pl-4">
+                    {link.subLinks.map((sub) => (
+                      <li key={sub.name}>
+                        <Link
+                          to={sub.path}
+                          className="mcf-target flex items-center py-2 text-base text-white"
+                        >
+                          {sub.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
-          </div>
+          </ul>
+
+          <a
+            href={`tel:${SITE_CONFIG.phone}`}
+            className="mcf-target mt-8 inline-flex items-center text-base font-semibold text-white underline underline-offset-4"
+          >
+            {SITE_CONFIG.phoneDisplay}
+          </a>
         </div>
       </div>
     </nav>

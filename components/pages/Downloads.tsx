@@ -1,238 +1,331 @@
-﻿import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
 import { Container } from '../layout/Container.tsx';
 import { PageHeader } from '../layout/PageHeader.tsx';
+import { ButtonLink } from '../ui/ButtonLink.tsx';
+import { Tabs } from '../ui/Tabs.tsx';
 import { formatCFA } from '../../utils/formatCurrency.ts';
-import { SITE_CONFIG } from '../../constants/site.ts';
 
 type GuideTab = 'ouverture' | 'credit';
 
 interface DownloadDoc {
   name: string;
+  description: string;
+  /** Taille réelle du fichier (1 Ko = 1 024 octets) ; à recalculer si le PDF change. */
   size: string;
   url: string;
+  /** « origine » : repris du site d’origine ; « modele » : généré, à valider par la MCF-PME. */
+  status: 'origine' | 'modele';
 }
+
+const ID_PREFIX = 'guide';
+
+const GUIDE_TABS: Array<{ id: GuideTab; label: string }> = [
+  { id: 'ouverture', label: "Ouverture de compte" },
+  { id: 'credit', label: 'Demande de crédit' },
+];
+
+/**
+ * Les 4 PDF sont servis par le site (public/documents). Un seul provient du
+ * site d’origine ; les trois autres sont des modèles de travail produits à
+ * partir du guide de constitution du dossier et DOIVENT être validés par la
+ * MCF-PME avant d’être présentés comme formulaires officiels.
+ */
+const DOWNLOAD_DOCS: DownloadDoc[] = [
+  {
+    name: 'Document unique de demande de crédit',
+    description: 'Formulaire à remplir pour toute demande de financement.',
+    size: '4,7 Ko',
+    url: '/documents/formulaire-demande-credit.pdf',
+    status: 'modele',
+  },
+  {
+    name: 'Modèle de lettre de demande de crédit',
+    description: 'Exemple de lettre à adresser à la Direction générale.',
+    size: '2,9 Ko',
+    url: '/documents/modele-lettre-demande-credit.pdf',
+    status: 'modele',
+  },
+  {
+    name: "Document unique d’ouverture de compte mutualiste",
+    description: "Formulaire d’identité et de situation à remplir pour ouvrir un compte.",
+    size: '4,5 Ko',
+    url: '/documents/formulaire-ouverture-compte.pdf',
+    status: 'modele',
+  },
+  {
+    name: 'Page vierge pour lettre de demande de crédit',
+    description: 'Papier à en-tête vierge pour rédiger votre lettre.',
+    size: '26,2 Ko',
+    url: '/documents/lettre-demande-credit.pdf',
+    status: 'origine',
+  },
+];
+
+const PIECES_PARTICULIER = [
+  "Formulaire d’adhésion dûment rempli",
+  'CNI originale et photocopie (valide), ou passeport',
+  'Justificatif de domicile de moins de 3 mois : facture CIE ou SODECI, contrat de bail ou quittance',
+  "2 photos d’identité récentes (fond blanc)",
+  "Preuve d’activité : RCCM, attestation de déclaration, ou 3 derniers reçus de vente",
+  'Plan de localisation (schéma ou Google Maps)',
+];
+
+const PIECES_ENTREPRISE = [
+  'Copie du RCCM',
+  "Déclaration Fiscale d’Existence (DFE)",
+  "Pièce d’identité des signataires",
+  'Facture CIE ou SODECI, ou contrat de bail',
+  'Plan de localisation',
+];
+
+const PIECES_CREDIT = [
+  'Formulaire de demande (document unique)',
+  'Lettre de demande de prêt signée',
+  'État financier de la dernière année',
+  'Relevés bancaires sur 12 mois',
+];
+
+const PIECES_SPECIFIQUES = [
+  'Bon de commande ferme ou contrat',
+  'Photocopie de la facture réceptionnée',
+  "Bon de livraison ou attestation d’effectivité",
+];
+
+const DetailList: React.FC<{ items: string[] }> = ({ items }) => (
+  <ul className="divide-y divide-line border-y border-line">
+    {items.map((item) => (
+      <li key={item} className="py-3 text-sm leading-relaxed text-body">
+        {item}
+      </li>
+    ))}
+  </ul>
+);
 
 export const Downloads: React.FC = () => {
   const [activeTab, setActiveTab] = useState<GuideTab>('ouverture');
 
-  // Tous les documents sont servis depuis le site, au format PDF.
-  // Les trois formulaires manquants ont Ã©tÃ© produits Ã  partir du guide de
-  // constitution du dossier ; ils restent Ã  valider par l'institution.
-  const downloadDocs: DownloadDoc[] = [
-    {
-      name: "Page vierge pour lettre de demande de crÃ©dit",
-      size: "27 KB",
-      url: "/documents/lettre-demande-credit.pdf"
-    },
-    {
-      name: "Document unique de demande de crÃ©dit",
-      size: "4 KB",
-      url: "/documents/formulaire-demande-credit.pdf"
-    },
-    {
-      name: "ModÃ¨le de lettre de demande de crÃ©dit",
-      size: "3 KB",
-      url: "/documents/modele-lettre-demande-credit.pdf"
-    },
-    {
-      name: "Document unique d'ouverture de compte mutualiste",
-      size: "3 KB",
-      url: "/documents/formulaire-ouverture-compte.pdf"
-    }
-  ];
-
   return (
-    <div className="bg-white">
+    <div>
       <PageHeader
-        title="PrÃ©parez votre dossier"
-        subtitle="Retrouvez ici l'ensemble des formulaires officiels et le guide dÃ©taillÃ© des piÃ¨ces Ã  fournir pour vos dÃ©marches institutionnelles."
+        title="Préparez votre dossier"
+        subtitle="Téléchargez les documents à remplir et consultez la liste des pièces à fournir pour ouvrir un compte ou demander un crédit."
       />
 
-      <section className="py-16 bg-white border-b border-gray-200">
+      <section aria-labelledby="documents-titre" className="bg-white py-16 lg:py-20">
         <Container>
-          <h2 className="text-2xl font-bold text-[#267C3C] mb-8">Formulaires Ã  tÃ©lÃ©charger</h2>
+          <h2
+            id="documents-titre"
+            className="mb-8 font-display text-4xl leading-[1.1] text-brand-dark md:text-5xl"
+          >
+            Documents à télécharger
+          </h2>
 
-          <div className="divide-y divide-gray-200 border-t border-gray-200">
-            {downloadDocs.map((doc) => (
-              <a
-                key={doc.name}
-                href={doc.url}
-                download
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 hover:bg-gray-50"
-              >
-                <div>
-                  <h3 className="font-semibold text-gray-900">{doc.name}</h3>
-                  <p className="text-sm text-gray-600 mt-1">PDF Â· {doc.size}</p>
-                </div>
-                <span className="text-sm font-bold text-[#267C3C]">TÃ©lÃ©charger</span>
-              </a>
-            ))}
+          <div role="note" className="mb-10 rounded-md border border-line bg-surface p-5 sm:p-6">
+            <h3 className="mb-2 font-semibold text-ink">
+              Modèles de travail — validation MCF-PME requise
+            </h3>
+            <p className="text-sm leading-relaxed text-body">
+              Trois des quatre documents ci-dessous ont été établis à partir du guide de
+              constitution du dossier. Ce ne sont pas des formulaires institutionnels approuvés :
+              ils doivent être validés par la MCF-PME. Avant de les remplir, demandez à l’agence la
+              version en vigueur.
+            </p>
           </div>
+
+          <ul className="divide-y divide-line border-y border-line">
+            {DOWNLOAD_DOCS.map((doc) => (
+              <li
+                key={doc.url}
+                className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+              >
+                <div className="min-w-0">
+                  <h3 className="font-display text-2xl leading-snug text-ink">{doc.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-body">{doc.description}</p>
+                  <p
+                    className={`mt-2 text-sm font-semibold ${
+                      doc.status === 'modele' ? 'text-accent-hover' : 'text-brand-dark'
+                    }`}
+                  >
+                    {doc.status === 'modele'
+                      ? 'Modèle de travail — validation MCF-PME requise'
+                      : "Document repris du site d’origine"}
+                  </p>
+                </div>
+                <a
+                  href={doc.url}
+                  download
+                  className="mcf-target inline-flex shrink-0 items-center justify-center rounded border border-brand px-5 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand hover:text-white"
+                >
+                  Télécharger
+                  <span className="sr-only">&nbsp;{doc.name}</span>
+                  <span className="ml-1.5 font-normal tabular-nums" aria-hidden="true">
+                    (PDF, {doc.size})
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* Guide des PiÃ¨ces & Conditions */}
-      <section className="py-24">
+      <section
+        aria-labelledby="guide-titre"
+        className="border-y border-line bg-surface py-16 lg:py-24"
+      >
         <Container>
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#267C3C] mb-6 tracking-tighter">Guide de constitution du dossier</h2>
-            <div className="flex justify-center gap-4">
-              <button 
-                onClick={() => setActiveTab('ouverture')}
-                className={`px-6 py-2.5 text-sm font-bold transition-colors ${activeTab === 'ouverture' ? 'bg-[#267C3C] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
-              >
-                Ouverture de compte
-              </button>
-              <button 
-                onClick={() => setActiveTab('credit')}
-                className={`px-6 py-2.5 text-sm font-bold transition-colors ${activeTab === 'credit' ? 'bg-[#267C3C] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
-              >
-                Demande de crÃ©dit
-              </button>
-            </div>
-          </div>
+          <h2
+            id="guide-titre"
+            className="mb-8 font-display text-4xl leading-[1.1] text-brand-dark md:text-5xl"
+          >
+            Guide de constitution du dossier
+          </h2>
 
-          {activeTab === 'ouverture' ? (
-            <div className="space-y-12">
-              {/* Particuliers */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden">
-                <div className="p-8 bg-gray-50 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-2xl font-bold text-[#267C3C]">Particuliers, Artisans & Auto-entrepreneurs</h3>
-                    <p className="text-gray-500 font-medium text-sm">Conditions pour personnes physiques exerÃ§ant une activitÃ© licite.</p>
-                  </div>
-                  <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-100">
-                    <span className="block text-xs font-bold text-gray-400 mb-1">DÃ©pÃ´t Initial</span>
-                    <span className="text-xl font-bold text-[#B45309]">{formatCFA(25000)}</span>
-                  </div>
-                </div>
-                <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-xs mb-6 flex items-center gap-2">
-                      <div className="w-1.5 h-4 bg-[#B45309] rounded-md"></div>
-                      Dossier Ã  fournir
-                    </h4>
-                    <ul className="space-y-4">
-                      {[
-                        "Formulaire d'adhÃ©sion dÃ»ment rempli",
-                        "CNI originale + photocopie (valide) ou Passeport",
-                        "Justificatif de domicile rÃ©cent (-3 mois) : Facture CIE/SODECI, Contrat de bail ou Quittance",
-                        "2 photos d'identitÃ© rÃ©centes (fond blanc)",
-                        "Preuve d'activitÃ© : RCCM, Attestation de dÃ©claration, ou 3 derniers reÃ§us de vente",
-                        "Plan de localisation (schÃ©ma ou Google Maps)"
-                      ].map((item, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-gray-600">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="bg-[#D8E9DF]/10 p-8 rounded-lg">
-                    <h4 className="font-bold text-[#267C3C] text-xs mb-6">Fonctionnement du compte</h4>
-                    <div className="space-y-4">
-                      <div className="flex justify-between border-b border-[#D8E9DF]/30 pb-3">
-                        <span className="text-sm font-medium text-gray-600">Solde minimum</span>
-                        <span className="text-sm font-bold text-gray-900">{formatCFA(5000)}</span>
-                      </div>
-                      <div className="flex justify-between border-b border-[#D8E9DF]/30 pb-3">
-                        <span className="text-sm font-medium text-gray-600">Frais tenue de compte</span>
-                        <span className="text-sm font-bold text-gray-900">{formatCFA(1500)} / mois</span>
-                      </div>
-                      <p className="text-xs text-[#267C3C] font-bold mt-4">* Frais de tenue offerts la 1Ã¨re annÃ©e pour les nouveaux adhÃ©rents.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Entreprises */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden">
-                <div className="p-8 bg-[#267C3C] text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-2xl font-bold">PME & Entreprises (SARL, SA, SARLU)</h3>
-                    <p className="text-gray-200 font-medium text-sm">Pour les entitÃ©s mutualistes lÃ©galement constituÃ©es.</p>
-                  </div>
-                  <div className="bg-white/10 px-6 py-3 rounded-lg border border-white/20">
-                    <span className="block text-xs font-bold text-gray-200 mb-1">Frais d'ouverture</span>
-                    <span className="text-xl font-bold">{formatCFA(800000)}</span>
-                  </div>
-                </div>
-                <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
-                  <div className="space-y-8">
+          <Tabs
+            idPrefix={ID_PREFIX}
+            label="Type de dossier"
+            tabs={GUIDE_TABS}
+            active={activeTab}
+            onChange={setActiveTab}
+            panelClassName="pt-10"
+            renderPanel={(tab) => (
+              <>
+            {tab === 'ouverture' ? (
+              <div className="space-y-8">
+                <article className="mcf-card p-6 sm:p-8">
+                  <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                      <h4 className="font-bold text-gray-900 text-xs mb-4">Documents communs requis</h4>
-                      <ul className="grid grid-cols-1 gap-3">
-                        {["Copie RCCM", "DÃ©claration Fiscale d'Existence (DFE)", "PiÃ¨ce d'identitÃ© des signataires", "Facture CIE/SODECI ou Contrat de bail", "Plan de localisation"].map((doc, i) => (
-                          <li key={i} className="flex items-center gap-3 text-sm text-gray-600">
-                            <div className="w-1.5 h-1.5 bg-[#B45309] rounded-md"></div>
-                            {doc}
-                          </li>
-                        ))}
-                      </ul>
+                      <h3 className="font-display text-3xl leading-snug text-ink">
+                        Particuliers, artisans et auto-entrepreneurs
+                      </h3>
+                      <p className="mt-1 text-sm text-body">
+                        Personnes physiques exerçant une activité licite.
+                      </p>
                     </div>
-                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-100">
-                      <p className="text-xs text-orange-800 font-bold">
-                        * Pour les SARL/SA : Ajouter les Statuts et le Journal d'Annonces LÃ©gales (facultatif).
+                    <p className="shrink-0 text-sm text-body">
+                      Dépôt initial
+                      <span className="block font-display text-3xl leading-none text-ink tabular-nums">
+                        {formatCFA(25000)}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-12">
+                    <div>
+                      <h4 className="mb-3 text-sm font-semibold text-ink">Pièces à fournir</h4>
+                      <DetailList items={PIECES_PARTICULIER} />
+                    </div>
+                    <div>
+                      <h4 className="mb-3 text-sm font-semibold text-ink">
+                        Fonctionnement du compte
+                      </h4>
+                      <dl className="divide-y divide-line border-y border-line text-sm">
+                        <div className="flex justify-between gap-4 py-3">
+                          <dt className="text-body">Solde minimum</dt>
+                          <dd className="font-semibold text-ink tabular-nums">{formatCFA(5000)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-4 py-3">
+                          <dt className="text-body">Frais de tenue de compte</dt>
+                          <dd className="text-right font-semibold text-ink tabular-nums">
+                            {formatCFA(1500)} par mois
+                          </dd>
+                        </div>
+                      </dl>
+                      <p className="mt-4 text-sm leading-relaxed text-body">
+                        Le guide mentionne des frais de tenue offerts la première année pour les
+                        nouveaux adhérents : condition à confirmer avec l’agence, non garantie par ce
+                        site.
                       </p>
                     </div>
                   </div>
-                  <div className="bg-gray-50 p-8 rounded-lg border border-gray-100">
-                    <h4 className="font-bold text-[#267C3C] text-xs mb-6">DÃ©tails Financiers (Total {formatCFA(800000)})</h4>
-                    <div className="space-y-3 text-sm">
-                      <div className="flex justify-between"><span className="text-gray-500">Capital Social</span> <span className="font-bold">{formatCFA(300000)}</span></div>
-                      <div className="flex justify-between"><span className="text-gray-500">DÃ©pÃ´t d'adhÃ©sion</span> <span className="font-bold">{formatCFA(200000)}</span></div>
-                      <div className="flex justify-between"><span className="text-gray-500">DÃ©pÃ´t initial</span> <span className="font-bold text-[#B45309]">{formatCFA(100000)}</span></div>
+                </article>
+
+                <article className="mcf-card p-6 sm:p-8">
+                  <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <h3 className="font-display text-3xl leading-snug text-ink">
+                        PME et entreprises (SARL, SA, SARLU)
+                      </h3>
+                      <p className="mt-1 text-sm text-body">
+                        Entités mutualistes légalement constituées.
+                      </p>
+                    </div>
+                    <p className="shrink-0 text-sm text-body">
+                      Frais d’ouverture indiqués
+                      <span className="block font-display text-3xl leading-none text-ink tabular-nums">
+                        {formatCFA(800000)}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-12">
+                    <div>
+                      <h4 className="mb-3 text-sm font-semibold text-ink">
+                        Documents communs requis
+                      </h4>
+                      <DetailList items={PIECES_ENTREPRISE} />
+                      <p className="mt-4 text-sm leading-relaxed text-body">
+                        Pour les SARL et SA : ajouter les statuts et le journal d’annonces légales
+                        (facultatif).
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="mb-3 text-sm font-semibold text-ink">Composantes indiquées</h4>
+                      <dl className="divide-y divide-line border-y border-line text-sm">
+                        <div className="flex justify-between gap-4 py-3">
+                          <dt className="text-body">Capital social</dt>
+                          <dd className="font-semibold text-ink tabular-nums">{formatCFA(300000)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-4 py-3">
+                          <dt className="text-body">Dépôt d’adhésion</dt>
+                          <dd className="font-semibold text-ink tabular-nums">{formatCFA(200000)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-4 py-3">
+                          <dt className="text-body">Dépôt initial</dt>
+                          <dd className="font-semibold text-ink tabular-nums">{formatCFA(100000)}</dd>
+                        </div>
+                      </dl>
+                      <p className="mt-4 text-sm leading-relaxed text-body">
+                        À confirmer avec l’agence : ces trois composantes totalisent{' '}
+                        <span className="tabular-nums">{formatCFA(600000)}</span>, alors que le
+                        guide indique <span className="tabular-nums">{formatCFA(800000)}</span>.
+                      </p>
                     </div>
                   </div>
-                </div>
+                </article>
               </div>
-            </div>
-          ) : (
-            <div className="space-y-8">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Ligne de CrÃ©dit */}
-                <div className="bg-white p-8 rounded-lg border border-gray-100 shadow-sm hover:border-[#267C3C]/30 transition-all">
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 bg-[#267C3C]/10 text-[#267C3C] rounded-lg flex items-center justify-center font-bold">A</div>
-                    <h3 className="text-xl font-bold text-gray-900">Demande de CrÃ©dit MCF-PME</h3>
-                  </div>
-                  <ul className="space-y-4 text-sm text-gray-600">
-                    <li className="border-l-2 border-gray-200 pl-3">Formulaire de demande (Document Unique)</li>
-                    <li className="border-l-2 border-gray-200 pl-3">Lettre de demande de prÃªt signÃ©e</li>
-                    <li className="border-l-2 border-gray-200 pl-3">Ã‰tat financier de la derniÃ¨re annÃ©e</li>
-                    <li className="border-l-2 border-gray-200 pl-3">RelevÃ©s bancaires sur 12 mois</li>
-                  </ul>
-                </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <article className="mcf-card p-6 sm:p-8">
+                  <h3 className="mb-5 font-display text-3xl leading-snug text-ink">
+                    Pièces de la demande
+                  </h3>
+                  <DetailList items={PIECES_CREDIT} />
+                </article>
+                <article className="mcf-card p-6 sm:p-8">
+                  <h3 className="mb-5 font-display text-3xl leading-snug text-ink">
+                    Avance sur facture et bon de commande
+                  </h3>
+                  <DetailList items={PIECES_SPECIFIQUES} />
+                </article>
+              </div>
+            )}
 
-                {/* Avance sur Facture */}
-                <div className="bg-white p-8 rounded-lg border border-gray-100 shadow-sm hover:border-[#267C3C]/30 transition-all">
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 bg-[#B45309]/10 text-[#B45309] rounded-lg flex items-center justify-center font-bold">B</div>
-                    <h3 className="text-xl font-bold text-gray-900">Justificatifs SpÃ©cifiques</h3>
-                  </div>
-                  <ul className="space-y-4 text-sm text-gray-600">
-                    <li className="border-l-2 border-gray-200 pl-3">Bon de Commande ferme ou Contrat</li>
-                    <li className="border-l-2 border-gray-200 pl-3">Photocopie de la facture rÃ©ceptionnÃ©e</li>
-                    <li className="border-l-2 border-gray-200 pl-3">Bon de livraison ou attestation d'effectivitÃ©</li>
-                  </ul>
-                </div>
+            <div className="mcf-dark-surface mt-10 flex flex-col gap-6 rounded-md bg-brand p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10">
+              <div>
+                <h3 className="mb-2 font-display text-3xl leading-snug">Dépôt du dossier</h3>
+                <p className="max-w-2xl leading-relaxed">
+                  Les pièces sont déposées en format physique au siège, après pré-étude de votre
+                  dossier. La MCF-PME peut demander des pièces complémentaires selon la nature de
+                  votre activité.
+                </p>
               </div>
-
-              {/* Note Importante */}
-              <div className="bg-[#267C3C] p-12 rounded-lg text-white flex flex-col md:flex-row items-center gap-12 mt-12 relative overflow-hidden group">
-                 <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-md -mr-32 -mt-32 transition-transform duration-1000 group-hover:scale-110"></div>
-                 <div className="flex-grow">
-                    <h4 className="text-2xl font-bold mb-4 tracking-tighter">Information Cruciale</h4>
-                    <p className="text-gray-200 font-medium leading-relaxed">
-                      L'ensemble de ces piÃ¨ces doit Ãªtre dÃ©posÃ© en format physique Ã  notre siÃ¨ge aprÃ¨s prÃ©-Ã©tude de votre dossier. La MCF-PME se rÃ©serve le droit de demander des piÃ¨ces complÃ©mentaires selon la nature spÃ©cifique de votre activitÃ©.
-                    </p>
-                 </div>
-                 <Link to="/contact" className="px-10 py-5 bg-[#B45309] text-white font-bold rounded-lg hover:bg-white hover:text-[#267C3C] transition-all whitespace-nowrap">
-                   Prendre rendez-vous
-                 </Link>
-              </div>
+              <ButtonLink to="/contact" variant="light" className="shrink-0">
+                Prendre rendez-vous
+              </ButtonLink>
             </div>
-          )}
+              </>
+            )}
+          />
         </Container>
       </section>
     </div>

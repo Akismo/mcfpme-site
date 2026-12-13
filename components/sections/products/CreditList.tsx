@@ -4,10 +4,12 @@ import { CREDIT_PRODUCTS } from '../../../constants/products.ts';
 
 export const CreditList: React.FC = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {CREDIT_PRODUCTS.map((c) => (
-        <CreditCard key={c.title} {...c} />
+    <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {CREDIT_PRODUCTS.map((credit) => (
+        <li key={credit.title}>
+          <CreditCard title={credit.title} desc={credit.desc} tag={credit.usage} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

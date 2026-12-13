@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SITE_CONFIG } from '../../constants/site.ts';
 
 /**
@@ -7,6 +7,19 @@ import { SITE_CONFIG } from '../../constants/site.ts';
  */
 export const FloatingActions: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   const actions = [
     {
@@ -35,32 +48,31 @@ export const FloatingActions: React.FC = () => {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end gap-3">
-      {isOpen && (
-        <div id="actions-contact" className="flex flex-col items-end gap-2">
-          {actions.map((action) => (
-            <a
-              key={action.id}
-              href={action.link}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90] flex flex-col items-end gap-3">
+      <div id="actions-contact" hidden={!isOpen} className={`flex-col items-end gap-2 ${isOpen ? 'flex' : ''}`}>
+        {actions.map((action) => (
+          <a
+            key={action.id}
+            href={action.link}
+            className="mcf-target inline-flex items-center gap-2.5 rounded border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand-dark"
+          >
+            <svg
+              className="h-4 w-4 text-brand"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
             >
-              <svg
-                className="h-4 w-4 text-brand"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
-              >
-                {action.icon}
-              </svg>
-              {action.label}
-            </a>
-          ))}
-        </div>
-      )}
+              {action.icon}
+            </svg>
+            {action.label}
+          </a>
+        ))}
+      </div>
 
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}

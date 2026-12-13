@@ -5,6 +5,11 @@
 /*
  * Jetons de la direction artistique (voir docs/DESIGN.md).
  * Deux accents, une seule bordure, aucune ombre, aucun dégradé.
+ *
+ * Contrastes mesurés (WCAG 2.2) :
+ *   #267C3C sur blanc 5,21:1 · sur crème #ECE7DF 4,23:1 (grands textes seulement)
+ *   #1A5629 sur crème 7,1:1   · #B45309 sur blanc 5,02:1 · sur crème 4,08:1
+ *   #92400E sur crème 5,76:1  · #4B5563 sur crème 5,96:1 · encre #14251A > 13:1
  */
 :root {
   --mcf-green: #267c3c;
@@ -19,6 +24,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -27,10 +34,22 @@
 
   /* Titres éditoriaux : Instrument Serif, graisse 400 (pas de faux gras). */
   h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  h1,
   h2 {
     font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     font-weight: 400;
     letter-spacing: -0.01em;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   input[type='range'] {
@@ -51,6 +70,7 @@
     border-radius: 6px;
   }
 
+  /* Sur fond crème, la carte reste blanche : la bordure suffit à la détacher. */
   .mcf-card-hover {
     transition: border-color 150ms ease;
   }
@@ -58,29 +78,29 @@
   .mcf-card-hover:hover {
     border-color: var(--mcf-green);
   }
-}
 
-/* Révélation au scroll : fondu + 12 px, désactivée si mouvement réduit. */
-.mcf-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 500ms ease-out, transform 500ms ease-out;
-}
+  /*
+   * Surfaces sombres (nav #267C3C, hero #123D1D, CTA vert, pied #14251A) : le
+   * vert global y est invisible (1:1 sur la nav, 2,36:1 sur le hero). Anneau blanc,
+   * > 5:1 sur chacune. Un panneau blanc imbriqué retrouve l'anneau vert (5,21:1).
+   */
+  .mcf-dark-surface :focus-visible {
+    outline-color: #ffffff;
+  }
 
-.mcf-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  .mcf-dark-surface .mcf-light-surface :focus-visible {
+    outline-color: var(--mcf-green);
+  }
+
+  /* Cible tactile minimale de 44 px. */
+  .mcf-target {
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .mcf-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   *,

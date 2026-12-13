@@ -11,10 +11,10 @@ import { CTA } from '../sections/home/CTA.tsx';
  * Sections retirées le 2026-12-13 : Testimonials, PartnerBanner, Stats,
  * PromoPopup, News, MediaLibrary. Toutes reposaient sur du contenu non
  * vérifiable (témoignages et partenaires non autorisés, chiffres non sourcés,
- * articles datés de 2024, photos de banque d'images présentées comme l'agence).
+ * articles datés de 2024, photos de banque d’images présentées comme l’agence).
  * Elles reviennent en phase 1, alimentées par le back-office.
  *
- * Les chiffres affichés aujourd'hui sont calculés à partir du catalogue de
+ * Les chiffres affichés aujourd’hui sont calculés à partir du catalogue de
  * produits et du guide du dossier : aucune donnée institutionnelle inventée.
  */
 export const Home: React.FC = () => {

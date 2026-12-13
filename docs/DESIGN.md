@@ -14,9 +14,26 @@ Trois mots d'ordre : **lisible, sobre, tangible**.
 
 | Objectif | Traduction concrète |
 |---|---|
-| Immersif | Images pleine largeur, parallaxe légère, bandes colorées qui rythment la lecture |
-| Interactif | Simulateur de crédit manipulable, onglets produits, révélations au scroll |
+| Immersif | Photos locales pleine largeur, diaporama, parallaxe légère, bandes colorées qui rythment la lecture |
+| Interactif | Simulateur de crédit manipulable, onglets produits, diaporama avec une seule commande de pause. Aucun contenu masqué avant le scroll |
 | Épuré | Deux accents, aucune ombre, aucun dégradé, un seul niveau de bordure |
+
+## Motifs exclus (instructions du propriétaire)
+
+Cette liste prime sur toute indication antérieure. Ne pas les réintroduire :
+
+- animation d’apparition au scroll (aucun composant `Reveal`, aucun `opacity: 0` avant défilement) ;
+- bordure colorée à gauche d’un bloc ou d’un sous-menu ;
+- rangée de trois blocs symétriques pour présenter trois éléments (hors cartes produits/comptes, restaurées) ;
+- flèches décoratives dans les liens et boutons ;
+- petits points décoratifs, séparateurs en puces, pastilles et indicateurs de carrousel (une seule commande de pause) ;
+- surtitres/overlines, italiques, étincelles, halos, flous ;
+- sections numérotées ;
+- les mots « simple » et « vrai » comme argument de marque ;
+- slogans de un ou deux mots ;
+- effet pixel, motif de grille ou de points en fond.
+
+Restaurés explicitement : fonds crème, cartes, bouton flottant rond vert, Instrument Serif, chiffres vérifiables.
 
 ## Typographie
 
@@ -26,8 +43,7 @@ Trois mots d'ordre : **lisible, sobre, tangible**.
 | Interface, corps, boutons | Inter | 400 / 600 / 700 |
 | Libellés secondaires | Inter | 600, 13-14 px, casse normale |
 
-Règle : **jamais de majuscules forcées avec interlettrage** sur du texte long.
-Les libellés courts en capitales sont tolérés pour les en-têtes de colonnes.
+Règle : **jamais de majuscules forcées avec interlettrage**, ni de surtitre (overline) au-dessus d’un titre. Pas d’italique.
 
 ## Couleurs
 
@@ -41,7 +57,21 @@ Les libellés courts en capitales sont tolérés pour les en-têtes de colonnes.
 | `--bordure` | `#E5E1DA` | séparateurs, contours de carte |
 | `--texte` | `#4B5563` | corps de texte |
 
-Interdits : dégradés, halos flous, ombres portées, palettes multicolores.
+Interdits : dégradés, halos flous, étincelles, ombres portées, palettes multicolores.
+
+### Contrastes mesurés (WCAG 2.2)
+
+| Texte | Fond | Ratio | Règle |
+|---|---|---|---|
+| `#267C3C` | blanc | 5,21:1 | petit texte autorisé sur blanc |
+| `#267C3C` | crème `#ECE7DF` | 4,23:1 | **grands textes seulement** ; sinon `#1A5629` |
+| `#1A5629` | crème | 7,1:1 | titres et liens sur crème (`text-brand-dark`) |
+| `#B45309` | blanc | 5,02:1 | fond de bouton avec texte blanc |
+| `#B45309` | crème | 4,08:1 | **interdit en texte** ; utiliser `#92400E` (5,76:1, `text-accent-hover`) |
+| `#4B5563` | crème | 5,96:1 | corps de texte (`text-body`) |
+| blanc | `#267C3C` | 5,21:1 | barre de navigation, bandeaux verts |
+
+Les liens et boutons internes sont des `<a>` (`ButtonLink`), jamais des `<button>` qui appellent `navigate()`.
 
 ## Formes
 
@@ -54,7 +84,6 @@ Interdits : dégradés, halos flous, ombres portées, palettes multicolores.
 
 | Effet | Durée | Courbe | Réduction |
 |---|---|---|---|
-| Révélation au scroll | 500 ms | `ease-out` | désactivé |
 | Parallaxe hero | continue | linéaire, max 40 px | désactivé |
 | Survol de carte | 150 ms | `ease` | conservé (non animé) |
 | Diaporama hero | 7 s, fondu 700 ms | — | arrêté |
@@ -76,7 +105,7 @@ corps       14-15px, #4B5563
 survol      bordure verte, aucun déplacement, aucune ombre
 ```
 
-Une carte contient une idée. Pas de carte dans une carte.
+Une carte contient une idée. Pas de carte dans une carte. Pas de rangée de trois cartes identiques pour des profils : `Trust` utilise une composition éditoriale (un profil principal, deux en liste).
 
 ## Chiffres
 

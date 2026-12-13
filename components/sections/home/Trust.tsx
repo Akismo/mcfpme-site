@@ -1,39 +1,92 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Container } from '../../layout/Container.tsx';
-import { Reveal } from '../../ui/Reveal.tsx';
+import { SectionHeading } from '../../ui/SectionHeading.tsx';
 
+/** Les trois profils correspondent aux trois types de comptes du catalogue. */
 const SEGMENTS = [
-  { name: 'PME mutualistes', details: 'SARL, SA, entreprises individuelles' },
-  { name: 'Collectifs sociaux', details: 'Coopératives et associations' },
-  { name: 'Auto-entrepreneurs', details: 'Artisans et indépendants' },
+  {
+    name: 'Particuliers et auto-entrepreneurs',
+    details: 'Artisans et indépendants exerçant une activité licite.',
+    image: '/assets/media/segment-auto-entrepreneurs.jpg',
+  },
+  {
+    name: 'PME et entreprises',
+    details: 'SARL, SA et entreprises individuelles légalement constituées.',
+    image: '/assets/media/compte-entreprises.jpg',
+  },
+  {
+    name: 'Associations et coopératives',
+    details: 'Sociétés coopératives et ONG gérant des fonds collectifs.',
+    image: '/assets/media/segment-collectifs.jpg',
+  },
 ];
+
+const [PRINCIPAL, ...AUTRES] = SEGMENTS;
 
 export const Trust: React.FC = () => {
   return (
-    <section className="py-24 lg:py-28 bg-surface border-y border-line">
+    <section
+      aria-labelledby="trust-titre"
+      className="border-y border-line bg-surface py-20 lg:py-24"
+    >
       <Container>
-        <Reveal>
-          <div className="max-w-2xl">
-            <h2 className="font-display text-4xl md:text-5xl text-brand leading-[1.1] mb-5">
-              Qui nous accompagnons
-            </h2>
-            <p className="text-[#4B5563] text-lg leading-relaxed">
-              Nos produits sont conçus pour trois profils d'emprunteurs, avec des conditions
-              adaptées à leur cycle d'activité.
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeading id="trust-titre" title="Qui nous accompagnons">
+          <p>Trois profils de membres, chacun avec son type de compte et ses conditions.</p>
+        </SectionHeading>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SEGMENTS.map((seg, index) => (
-            <Reveal key={seg.name} className="h-full" delay={index * 80}>
-              <article className="mcf-card mcf-card-hover h-full flex flex-col p-7 sm:p-8">
-                <span className="block h-0.5 w-6 bg-[#B45309] mb-6" aria-hidden="true" />
-                <h3 className="font-display text-2xl text-ink leading-snug mb-2">{seg.name}</h3>
-                <p className="text-sm text-[#4B5563] leading-relaxed">{seg.details}</p>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+          <Link
+            to="/produits?tab=comptes"
+            className="mcf-card mcf-card-hover group flex flex-col overflow-hidden"
+          >
+            <img
+              src={PRINCIPAL.image}
+              alt=""
+              width={640}
+              height={360}
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <span className="flex flex-1 flex-col p-6 sm:p-8">
+              <span className="mb-2 font-display text-3xl leading-snug text-ink">
+                {PRINCIPAL.name}
+              </span>
+              <span className="text-base leading-relaxed text-body">{PRINCIPAL.details}</span>
+              <span className="mt-6 text-sm font-semibold text-brand-dark underline-offset-4 group-hover:underline">
+                Voir les comptes mutualistes
+              </span>
+            </span>
+          </Link>
+
+          <ul className="flex flex-col justify-center divide-y divide-ink/15 border-y border-ink/15">
+            {AUTRES.map((seg) => (
+              <li key={seg.name}>
+                <Link
+                  to="/produits?tab=comptes"
+                  className="group flex items-center gap-5 py-6 sm:gap-6"
+                >
+                  <img
+                    src={seg.image}
+                    alt=""
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    className="aspect-square w-24 shrink-0 rounded-md object-cover sm:w-32"
+                  />
+                  <span className="flex flex-col">
+                    <span className="mb-1.5 font-display text-2xl leading-snug text-ink">
+                      {seg.name}
+                    </span>
+                    <span className="text-sm leading-relaxed text-body">{seg.details}</span>
+                    <span className="mt-3 text-sm font-semibold text-brand-dark underline-offset-4 group-hover:underline">
+                      Voir les comptes mutualistes
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

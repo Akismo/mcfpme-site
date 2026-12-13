@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Container } from '../../layout/Container.tsx';
+import { ButtonLink } from '../../ui/ButtonLink.tsx';
 
+/** Images locales du diaporama : photographies d’illustration, sans valeur documentaire. */
 const BACKGROUNDS = [
   { src: '/assets/media/hero-1.jpg', position: 'center' },
   { src: '/assets/media/hero-2.jpg', position: 'center' },
@@ -13,7 +14,6 @@ const INTERVAL_MS = 7000;
 const MAX_PARALLAX = 40;
 
 export const Hero: React.FC = () => {
-  const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -33,6 +33,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (reduceMotion) setCurrent(0);
     if (isPaused || reduceMotion) return;
     const timer = window.setInterval(advance, INTERVAL_MS);
     return () => window.clearInterval(timer);
@@ -60,10 +61,11 @@ export const Hero: React.FC = () => {
     };
   }, [reduceMotion]);
 
-  const playing = !isPaused && !reduceMotion;
-
   return (
-    <section className="relative w-full min-h-[520px] lg:min-h-[600px] flex items-center overflow-hidden bg-[#123d1d]">
+    <section
+      aria-labelledby="hero-titre"
+      className="mcf-dark-surface relative flex min-h-[520px] w-full items-center overflow-hidden bg-[#123d1d] lg:min-h-[600px]"
+    >
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {/* Le cadre dépasse du hero pour que la translation ne découvre jamais le fond. */}
         <div
@@ -80,7 +82,7 @@ export const Hero: React.FC = () => {
               loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={i === 0 ? 'high' : 'low'}
               style={{ objectPosition: bg.position }}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                 i === current ? 'opacity-100' : 'opacity-0'
               }`}
             />
@@ -89,54 +91,42 @@ export const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-[#123d1d]/80" />
       </div>
 
-      <Container className="relative z-10 py-24">
+      <Container className="relative z-10 py-20 sm:py-24">
         <div className="max-w-3xl">
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] mb-7">
+          <h1
+            id="hero-titre"
+            className="mb-7 font-display text-5xl leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+          >
             Accompagner les PME, c’est notre métier.
           </h1>
 
-          <p className="text-lg sm:text-xl text-gray-100 leading-relaxed mb-10 max-w-2xl">
-            La MCF-PME finance et accompagne les petites et moyennes entreprises ivoiriennes :
-            crédits adaptés à votre cycle d'exploitation, épargne sécurisée et suivi personnalisé.
+          <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white sm:text-xl">
+            Mutuelle de crédit et de financement des PME, à Abidjan. Crédits de trésorerie et de
+            marchés, épargne et comptes mutualistes pour les entreprises, les coopératives et les
+            indépendants.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <button
-              type="button"
-              onClick={() => navigate('/produits')}
-              className="px-8 py-4 rounded bg-[#B45309] text-white font-semibold hover:bg-[#92400E] transition-colors"
-            >
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <ButtonLink to="/produits" variant="primary" className="px-8 py-4">
               Découvrir nos solutions
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="px-8 py-4 rounded bg-white text-[#267C3C] font-semibold hover:bg-[#ECE7DF] transition-colors"
-            >
+            </ButtonLink>
+            <ButtonLink to="/contact" variant="outline-light" className="px-8 py-4">
               Prendre contact
-            </button>
+            </ButtonLink>
           </div>
         </div>
       </Container>
 
-      <div className="absolute bottom-5 left-6 z-20">
-        <button
-          type="button"
-          onClick={() => setIsPaused((p) => !p)}
-          aria-label={playing ? 'Mettre le diaporama en pause' : 'Reprendre le diaporama'}
-          aria-pressed={isPaused}
-          className="min-h-[44px] px-3 py-2 rounded text-xs font-semibold text-white bg-black/30 hover:bg-black/50 transition-colors"
-        >
-          {playing ? 'Pause' : 'Lecture'}
-        </button>
-      </div>
-
-      {reduceMotion && (
-        <p className="sr-only">
-          Le diaporama et le parallaxe sont arrêtés car votre appareil demande de réduire les
-          animations.
-        </p>
+      {!reduceMotion && (
+        <div className="absolute bottom-4 left-4 z-20 sm:left-6">
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            className="mcf-target rounded bg-black/40 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-black/60"
+          >
+            {isPaused ? 'Reprendre le diaporama' : 'Mettre le diaporama en pause'}
+          </button>
+        </div>
       )}
     </section>
   );

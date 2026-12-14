@@ -87,6 +87,22 @@ Ils n'ont donc jamais été servis, ce qui confirme que ce bandeau ne reposait s
 Si ces partenariats existent, il faut fournir les fichiers vectoriels (SVG) avec l'autorisation écrite
 d'usage de marque. Ils seront alors réintégrés dans `public/assets/partenaires/`.
 
+### Médias récupérés le 14/12/2026 (site d'origine)
+
+| Fichier local | Taille | URL d'origine | Usage |
+|---|---|---|---|
+| `public/assets/galerie/gal1.jpg` … `gal8.jpg` | 70–106 KB | `https://mcf-pme.ci/images/img/galerie/gal1.jpg` … `gal8.jpg` | « Nos activités en images » |
+| `public/assets/actualites/plan-strategique.jpg` | 41 KB | `https://mcf-pme.ci/images/img/actu/1.jpg` | Plan stratégique 2021–2025 |
+| `public/assets/partenaires/partenaire-1.jpg` | 18 KB | `https://mcf-pme.ci/images/img/clients/client-2.jpg` | Logo FIPME |
+| `public/assets/videos/lancement-activites.jpg` | 27 KB | `https://i.ytimg.com/vi/hXJdx_4Vh7Q/sddefault.jpg` | Vignette de la vidéo de lancement |
+
+La vidéo elle-même est celle intégrée par l'ancien site :
+`https://www.youtube.com/embed/hXJdx_4Vh7Q`. L'URL de la chaîne n'est pas
+publiée ; elle reste à fournir.
+
+Ces photos sont des images d'événements réelles, pas des images de banque
+d'images. Leur droit d'utilisation et le logo FIPME restent à confirmer.
+
 ### Images Unsplash indisponibles
 
 - `photo-1600880210119-7591df4272e5` (segment PME) — 404

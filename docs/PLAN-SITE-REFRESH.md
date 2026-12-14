@@ -103,4 +103,50 @@ done-when: `npm run build`, `npm run typecheck`; chaque lien PDF retourne un fic
 | 2026-12-13 | 2 | Institution neutralisée, produits en onglets ARIA, constantes corrigées | clavier + URL, 3 onglets |
 | 2026-12-13 | 3 | Documents/Contact UTF-8, avertissement PDF, 404 | 4 PDF `%PDF`, 404 → accueil |
 | 2026-12-13 | QA | 8 routes × 4 largeurs, reduced motion, Lighthouse | accessibilité 100 |
+| 2026-12-14 | 4 | Actualités, galerie, vidéo, partenaires, plan stratégique, gouvernance, CMS | typecheck, build, 3 largeurs, `/admin/` |
+
+## Étape 4 - Actualités et administration (2026-12-14)
+
+### Contenus réintégrés
+
+| Section (accueil) | Source | Remarque |
+|---|---|---|
+| Plan stratégique 2021–2025 | `mcf-pme.ci` (diapositive + actualité) | L'extrait d'origine écrit « 2021-2021 » ; le titre publié est « 2021-2025 ». Aucun axe ni objectif inventé. |
+| Nos activités en images | 8 photos `images/img/galerie/gal1..8.jpg` | Photos d'événements, pas de banque d'images. |
+| Actualités et grandes dates | Vidéo `hXJdx_4Vh7Q` de la page d'accueil | Vignette locale ; pas d'iframe avant le clic. |
+| Récentes activités | « Rencontre Mobile Banking », 23 septembre 2020 | Le doublon de l'ancien site n'est affiché qu'une fois. |
+| Partenaires | Logo FIPME (`images/img/clients/client-2.jpg`) | Seul logo présent sur l'ancien site. |
+
+Les organes de gouvernance sont désormais les quatre organes statutaires publiés :
+Assemblée générale, Conseil d'administration, Comité de crédit, Comité de surveillance
+et de contrôle.
+
+### Administration (Decap CMS)
+
+- Interface servie sur `/admin/`, contenus JSON dans `content/`, images dans
+  `public/assets/uploads/`.
+- Édition locale : `npm run dev` + `npm run cms` (proxy `decap-server`, sans
+  dépendance ajoutée au projet).
+- Production : backend GitHub, proxy OAuth à mettre en place ; détails dans
+  `docs/CMS.md`.
+- Les contenus restent des fichiers versionnés : une modification passe par une
+  pull request, pas par une écriture directe en base.
+
+### À valider par la MCF-PME (étape 4)
+
+- URL de la chaîne YouTube : le lien « Voir notre chaîne » apparaît dès qu'elle est
+  saisie ; en attendant, le lien pointe vers la vidéo.
+- Plan stratégique : axes, objectifs et période définitive (2021–2025 retenu
+  d'après le titre publié).
+- Droit d'utiliser les photos d'événements et le logo FIPME ; confirmation du
+  partenariat.
+- Identifiants et proxy OAuth pour l'administration en production.
+
+### Vérifications de l'étape 4
+
+- `npm run typecheck` et `npm run build` passent (CSS 25,8 kB, JS 299,3 kB).
+- `npm audit` : 0 vulnérabilité (le proxy CMS n'est pas une dépendance).
+- Accueil : 0 débordement horizontal à 1440, 390 et 320 px.
+- `/admin/` : connexion locale, collection Actualités et formulaire Plan
+  stratégique fonctionnels.
 

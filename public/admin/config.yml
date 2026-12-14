@@ -1,0 +1,102 @@
+# Configuration Decap CMS — https://decapcms.org/docs/configuration-options/
+#
+# En local : npm run cms (proxy) + npm run dev, puis http://127.0.0.1:5173/admin/
+# En production : le backend GitHub exige un proxy OAuth (voir docs/CMS.md).
+
+backend:
+  name: github
+  repo: Akismo/mcfpme-site
+  branch: main
+
+# Autorise l’édition locale via le proxy decap-server (npm run cms).
+local_backend: true
+
+# Les modifications passent par une relecture avant publication.
+publish_mode: editorial_workflow
+
+# Les images importées depuis l’administration sont copiées ici.
+media_folder: public/assets/uploads
+public_folder: /assets/uploads
+
+locale: fr
+
+collections:
+  - name: actualites
+    label: Actualités
+    label_singular: Actualité
+    folder: content/actualites
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, titre]
+    fields:
+      - name: date
+        label: Date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - { name: titre, label: Titre, widget: string }
+      - { name: resume, label: Résumé, widget: text }
+      - { name: contenu, label: Contenu, widget: text, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: lien, label: Lien, widget: string, required: false }
+
+  - name: activites
+    label: Activités en images
+    folder: content/activites
+    create: true
+    extension: json
+    format: json
+    identifier_field: image
+    fields:
+      - { name: image, label: Image, widget: image }
+      - { name: legende, label: Légende, widget: string, required: false }
+      - { name: ordre, label: Ordre d’affichage, widget: number, required: false, value_type: int }
+
+  - name: videos
+    label: Vidéos
+    folder: content/videos
+    create: true
+    extension: json
+    format: json
+    identifier_field: titre
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: url, label: URL YouTube, widget: string }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: poster, label: Vignette, widget: image, required: false }
+      - { name: chaine, label: URL de la chaîne, widget: string, required: false }
+
+  - name: partenaires
+    label: Partenaires
+    folder: content/partenaires
+    create: true
+    extension: json
+    format: json
+    identifier_field: nom
+    fields:
+      - { name: nom, label: Nom, widget: string }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - { name: url, label: Site web, widget: string, required: false }
+
+  - name: plan
+    label: Plan stratégique
+    files:
+      - name: plan
+        label: Plan stratégique
+        file: content/plan-strategique.json
+        fields:
+          - { name: periode, label: Période, widget: string }
+          - { name: titre, label: Titre, widget: string }
+          - { name: chapeau, label: Chapeau, widget: text }
+          - { name: image, label: Image, widget: image, required: false }
+          - { name: legendeImage, label: Légende de l’image, widget: string, required: false }
+          - name: axes
+            label: Axes
+            widget: list
+            required: false
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Texte, widget: text }

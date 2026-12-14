@@ -2,27 +2,39 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../constants/site.ts';
 
-/**
- * Composant LogoHeader - Version "Full Width Branding"
- * Le fond utilise désormais la nouvelle couleur institutionnelle.
- */
 export const LogoHeader: React.FC = () => {
-  const logoPath = "https://i.postimg.cc/50p0vyW7/logo-MCF-PME.png";
-
   return (
-    <header className="w-full bg-[#ECE7DF] relative z-[60] border-b border-black/5 overflow-hidden leading-[0]">
-      <Link 
-        to="/" 
-        className="block w-full transition-opacity hover:opacity-95 active:scale-[0.99] origin-center"
-        aria-label="Retour à l'accueil de la MCF-PME"
-      >
-        <img 
-          src={logoPath} 
-          alt={SITE_CONFIG.name} 
-          className="w-full h-auto block object-contain"
-          loading="eager"
-        />
-      </Link>
+    <header className="w-full bg-white border-b border-line">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-6">
+        <Link
+          to="/"
+          className="mcf-target flex items-center gap-3 min-w-0"
+        >
+          <img
+            src="/assets/brand/logo-mark.png"
+            alt=""
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0 object-contain"
+          />
+          <span className="min-w-0">
+            <span className="block font-display text-2xl leading-none text-brand-dark">
+              {SITE_CONFIG.name}
+            </span>
+            <span className="mt-1 block text-xs sm:text-sm leading-snug text-body">
+              {SITE_CONFIG.fullName}
+            </span>
+          </span>
+        </Link>
+
+        <a
+          href={`tel:${SITE_CONFIG.phone}`}
+          className="mcf-target hidden md:flex md:flex-col md:justify-center text-right text-sm leading-snug text-body hover:text-brand-dark"
+        >
+          <span className="block">Appelez-nous</span>
+          <span className="block font-semibold text-ink tabular-nums">{SITE_CONFIG.phoneDisplay}</span>
+        </a>
+      </div>
     </header>
   );
 };

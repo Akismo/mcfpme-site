@@ -1,54 +1,109 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Container } from '../../layout/Container.tsx';
-import { Button } from '../../ui/Button.tsx';
+import { ButtonLink } from '../../ui/ButtonLink.tsx';
+import { SectionHeading } from '../../ui/SectionHeading.tsx';
+import {
+  ACCOUNT_TYPES,
+  CREDIT_PRODUCTS,
+  SAVINGS_PRODUCTS,
+} from '../../../constants/products.ts';
+
+/** Les trois familles du catalogue, avec les noms exacts des produits. */
+const FAMILLES = [
+  {
+    nom: 'Crédits',
+    intro: 'Pour financer la trésorerie, les marchés et le cycle d’exploitation.',
+    items: CREDIT_PRODUCTS.map((p) => p.title),
+    href: '/produits?tab=credits',
+    lien: 'Voir les crédits',
+  },
+  {
+    nom: 'Épargne et DAT',
+    intro: 'Pour placer ou mettre de côté, selon la durée et la disponibilité voulues.',
+    items: SAVINGS_PRODUCTS.map((p) => p.title),
+    href: '/produits?tab=epargne',
+    lien: 'Voir les formules d’épargne',
+  },
+  {
+    nom: 'Comptes mutualistes',
+    intro: 'Pour devenir membre, selon votre statut.',
+    items: ACCOUNT_TYPES.map((a) => a.profile),
+    href: '/produits?tab=comptes',
+    lien: 'Voir les comptes',
+  },
+];
+
+const [principale, ...secondaires] = FAMILLES;
 
 export const Products: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
-    <section className="py-32 bg-transparent">
+    <section aria-labelledby="produits-titre" className="bg-white py-20 lg:py-28">
       <Container>
-        <div className="flex flex-col lg:flex-row items-center gap-20">
-          <div className="lg:w-1/2">
-            <h2 className="text-4xl md:text-5xl font-black text-[#267C3C] mb-8">Des produits conçus pour la <span className="text-[#EC7E2F]">croissance</span>.</h2>
-            <p className="text-gray-600 text-lg mb-10 leading-relaxed">
-              Nous offrons une gamme complète de produits financiers mutualistes, du financement de marché au crédit d'équipement, pour répondre aux besoins spécifiques de chaque étape de votre développement.
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="produits-titre" title="Crédits, épargne et comptes">
+            <p>
+              Le catalogue de la MCF-PME en trois familles. Les conditions définitives sont
+              confirmées par l’agence après étude de votre besoin.
             </p>
-            <ul className="space-y-4 mb-10">
-              {['Financement sur Bon de Commande', 'Avance sur Facture', 'Crédit de Campagne', 'Épargne Rémunérée'].map((item, i) => (
-                <li key={i} className="flex items-center text-gray-800 font-bold">
-                  <div className="w-6 h-6 bg-[#267C3C] text-white rounded-full flex items-center justify-center mr-4">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
-                  </div>
+          </SectionHeading>
+          <ButtonLink to="/produits" variant="outline" className="self-start shrink-0">
+            Voir tout le catalogue
+          </ButtonLink>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          <section
+            aria-labelledby="famille-credits"
+            className="flex flex-col rounded-md bg-surface p-7 sm:p-10 lg:col-span-7"
+          >
+            <h3
+              id="famille-credits"
+              className="mb-4 font-display text-4xl leading-[1.1] text-ink sm:text-5xl"
+            >
+              {principale.nom}
+            </h3>
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-body">{principale.intro}</p>
+            <ul className="mb-10 grid grid-cols-1 gap-x-8 border-t border-ink/20 text-base text-ink sm:grid-cols-2">
+              {principale.items.map((item) => (
+                <li key={item} className="border-b border-ink/20 py-3">
                   {item}
                 </li>
               ))}
             </ul>
-            <Button variant="outline" onClick={() => navigate('/produits')}>Voir tout le catalogue</Button>
+            <Link
+              to={principale.href}
+              className="mcf-target mt-auto inline-flex items-center self-start text-base font-semibold text-brand-dark underline underline-offset-4 hover:text-brand"
+            >
+              {principale.lien}
+            </Link>
+          </section>
+
+          <div className="flex flex-col divide-y divide-line border-y border-line lg:col-span-5">
+            {secondaires.map((famille) => (
+              <section
+                key={famille.nom}
+                aria-labelledby={`famille-${famille.href.split('=')[1]}`}
+                className="flex flex-1 flex-col py-7 first:pt-6 last:pb-6"
+              >
+                <h3
+                  id={`famille-${famille.href.split('=')[1]}`}
+                  className="mb-2 font-display text-2xl leading-snug text-ink sm:text-3xl"
+                >
+                  {famille.nom}
+                </h3>
+                <p className="mb-4 text-sm leading-relaxed text-body">{famille.intro}</p>
+                <p className="mb-5 text-sm leading-relaxed text-ink">{famille.items.join(' · ')}</p>
+                <Link
+                  to={famille.href}
+                  className="mcf-target mt-auto inline-flex items-center self-start text-sm font-semibold text-brand-dark underline underline-offset-4 hover:text-brand"
+                >
+                  {famille.lien}
+                </Link>
+              </section>
+            ))}
           </div>
-          <div className="lg:w-1/2">
-             <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-[2.5rem] mt-12 border border-white/30 shadow-sm">
-                   <h4 className="text-4xl font-black text-[#267C3C] mb-2">01.</h4>
-                   <p className="font-black text-gray-900">Crédits de Marchés</p>
-                </div>
-                <div className="bg-[#EC7E2F]/10 backdrop-blur-sm p-8 rounded-[2.5rem] border border-[#EC7E2F]/20">
-                   <h4 className="text-4xl font-black text-[#EC7E2F] mb-2">02.</h4>
-                   <p className="font-black text-gray-900">Trésorerie Agiles</p>
-                </div>
-                <div className="bg-white/50 backdrop-blur-sm p-8 rounded-[2.5rem] border border-white/30">
-                   <h4 className="text-4xl font-black text-gray-400 mb-2">03.</h4>
-                   <p className="font-black text-gray-900">Épargne Projet</p>
-                </div>
-                <div className="bg-[#267C3C]/10 backdrop-blur-sm p-8 rounded-[2.5rem] -mt-12 border border-[#267C3C]/20">
-                   <h4 className="text-4xl font-black text-[#267C3C] mb-2">04.</h4>
-                   <p className="font-black text-gray-900">DAT Privilège</p>
-                </div>
-             </div>
-          </div>
-        </div>
-      </Container>
+        </div>      </Container>
     </section>
   );
 };

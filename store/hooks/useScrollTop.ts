@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 
-export const useScrollTop = (dependency: any) => {
+/**
+ * Remonte en haut de page à chaque changement de route.
+ * Le saut est immédiat : un défilement animé gênerait les personnes
+ * qui demandent de réduire les animations.
+ */
+export const useScrollTop = (dependency: unknown) => {
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo(0, 0);
   }, [dependency]);
 };

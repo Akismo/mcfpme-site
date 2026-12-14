@@ -4,28 +4,28 @@ export const NAV_LINKS = [
     path: '/',
   },
   {
-    name: 'Nos Solutions',
+    name: 'Nos solutions',
     path: '/produits',
     subLinks: [
       {
-        name: 'Packs de Crédits',
-        desc: 'Crédits adaptés aux PME et entrepreneurs',
+        name: 'Crédits',
+        desc: 'Financement des PME et des entrepreneurs',
         path: '/produits?tab=credits',
       },
       {
-        name: 'Épargne & DAT',
-        desc: 'Épargne sécurisée et Dépôt à Terme',
+        name: 'Épargne et DAT',
+        desc: 'Épargne disponible et dépôt à terme',
         path: '/produits?tab=epargne',
       },
       {
-        name: 'Comptes Mutualistes',
-        desc: 'Comptes dédiés aux membres mutualistes',
+        name: 'Comptes mutualistes',
+        desc: 'Particuliers, entreprises et collectifs',
         path: '/produits?tab=comptes',
       },
     ],
   },
   {
-    name: 'MCF-PME',
+    name: 'Notre institution',
     path: '/presentation',
   },
   {

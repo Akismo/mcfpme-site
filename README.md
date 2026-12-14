@@ -19,6 +19,11 @@ Accompagner les PME, c’est notre métier.
 
 <img src="docs/captures/readme-hero-1440.jpg" alt="Page d’accueil du site MCF-PME" width="100%" />
 
+> **État du dépôt** — La refonte éditoriale décrite dans ce README est en relecture
+> dans la [PR #1](https://github.com/Akismo/mcfpme-site/pull/1). La branche `main`
+> publie la documentation et les captures ; le code et les contenus seront mis en
+> ligne après validation par la MCF-PME.
+
 > **Note** — Les contenus institutionnels (gouvernance, chiffres, photographies,
 > PDF modèles) attendent la validation de la MCF-PME. Aucun témoignage ni
 > statistique non sourcée n’est publié ; les droits sur les photos d’événements et
